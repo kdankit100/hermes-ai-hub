@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+<meta name="description" content="Hermes AI Operations Hub — enterprise AI operations management. Local-first, offline-capable." />
+<meta name="theme-color" content="#0b0d12" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Hermes" />
+<title>Hermes AI Operations Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='56' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============================================================
+   HERMES AI OPERATIONS HUB — Design System
+   ============================================================ */
+:root{
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+  --sp: 8px;
+  --acc1: #7c5cff; --acc2: #00d4ff; --acc3: #ff6ad5;
+  --grad: linear-gradient(135deg, var(--acc1), var(--acc2));
+  --grad-warm: linear-gradient(135deg, #ff8a5c, #ff6ad5);
+  --ok:#27c093; --warn:#ffb020; --err:#ff5c7c; --info:#5c9dff;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  --maxw: 1480px;
+  --sb-w: 280px;
+}
+/* ---- Dark (default) ---- */
+[data-theme="dark"], [data-theme="system"]{
+  --bg0:#07080c; --bg1:#0b0d14; --bg2:#11141d;
+  --txt:#eef1f8; --txt2:#9aa3b8; --txt3:#5e6680;
+  --glass: rgba(22,26,38,.62); --glass2: rgba(30,35,50,.5);
+  --border: rgba(255,255,255,.09); --border2: rgba(255,255,255,.06);
+  --shadow: 0 12px 40px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.4);
+  --hover: rgba(255,255,255,.05);
+  --blur: 22px;
+  --mesh1: rgba(124,92,255,.20); --mesh2: rgba(0,212,255,.15); --mesh3: rgba(255,106,213,.12);
+}
+[data-theme="light"]{
+  --bg0:#eef0f6; --bg1:#f6f7fb; --bg2:#ffffff;
+  --txt:#0e1220; --txt2:#5a6178; --txt3:#9298ab;
+  --glass: rgba(255,255,255,.7); --glass2: rgba(255,255,255,.55);
+  --border: rgba(10,15,30,.1); --border2: rgba(10,15,30,.06);
+  --shadow: 0 12px 40px rgba(40,50,90,.14), 0 2px 8px rgba(40,50,90,.08);
+  --hover: rgba(10,15,30,.04);
+  --blur: 22px;
+  --mesh1: rgba(124,92,255,.18); --mesh2: rgba(0,212,255,.14); --mesh3: rgba(255,106,213,.12);
+}
+@media (prefers-color-scheme: light){
+  [data-theme="system"]{
+    --bg0:#eef0f6; --bg1:#f6f7fb; --bg2:#ffffff;
+    --txt:#0e1220; --txt2:#5a6178; --txt3:#9298ab;
+    --glass: rgba(255,255,255,.7); --glass2: rgba(255,255,255,.55);
+    --border: rgba(10,15,30,.1); --border2: rgba(10,15,30,.06);
+    --shadow: 0 12px 40px rgba(40,50,90,.14), 0 2px 8px rgba(40,50,90,.08);
+    --hover: rgba(10,15,30,.04);
+    --mesh1: rgba(124,92,255,.18); --mesh2: rgba(0,212,255,.14); --mesh3: rgba(255,106,213,.12);
+  }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; height:100%;}
+body{
+  font-family:var(--font); color:var(--txt); background:var(--bg0);
+  font-size:15px; line-height:1.5; overflow:hidden;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+/* animated mesh background */
+#bg-mesh{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+#bg-mesh::before, #bg-mesh::after{
+  content:""; position:absolute; width:60vw; height:60vw; border-radius:50%;
+  filter:blur(90px); opacity:.9; will-change:transform;
+}
+#bg-mesh::before{background:radial-gradient(circle,var(--mesh1),transparent 70%); top:-15%; left:-10%; animation:float1 22s var(--ease) infinite alternate;}
+#bg-mesh::after{background:radial-gradient(circle,var(--mesh2),transparent 70%); bottom:-20%; right:-10%; animation:float2 26s var(--ease) infinite alternate;}
+#bg-mesh i{content:""; position:absolute; width:45vw; height:45vw; border-radius:50%; filter:blur(100px); background:radial-gradient(circle,var(--mesh3),transparent 70%); top:30%; left:40%; animation:float3 30s var(--ease) infinite alternate;}
+@keyframes float1{to{transform:translate(20vw,15vh) scale(1.2);}}
+@keyframes float2{to{transform:translate(-18vw,-12vh) scale(1.15);}}
+@keyframes float3{to{transform:translate(-15vw,18vh) scale(1.25);}}
+@media (prefers-reduced-motion: reduce){ #bg-mesh::before,#bg-mesh::after,#bg-mesh i{animation:none;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border); border-radius:8px; border:2px solid transparent; background-clip:padding-box;}
+::-webkit-scrollbar-thumb:hover{background:var(--txt3);}
+
+/* ---------- Layout ---------- */
+#app{position:relative; z-index:1; height:100dvh; display:flex; flex-direction:column;}
+#topbar{
+  height:60px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 14px;
+  background:var(--glass); backdrop-filter:blur(var(--blur)) saturate(160%); -webkit-backdrop-filter:blur(var(--blur)) saturate(160%);
+  border-bottom:1px solid var(--border); position:relative; z-index:40;
+  padding-top:env(safe-area-inset-top);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; letter-spacing:-.02em;}
+.brand .logo{width:32px; height:32px; border-radius:9px; background:var(--grad); display:grid; place-items:center; color:#fff; font-weight:800; box-shadow:0 4px 14px rgba(124,92,255,.45); flex:0 0 auto;}
+.brand small{color:var(--txt3); font-weight:500; font-size:11px; display:block; margin-top:-2px;}
+.topbar-spacer{flex:1;}
+.icon-btn{
+  width:40px; height:40px; border-radius:11px; border:1px solid var(--border); background:var(--glass2);
+  color:var(--txt); display:grid; place-items:center; cursor:pointer; transition:.2s var(--ease); flex:0 0 auto;
+}
+.icon-btn:hover{background:var(--hover); transform:translateY(-1px);}
+.icon-btn:active{transform:scale(.94);}
+.icon-btn svg{width:19px; height:19px;}
+.search-trigger{
+  display:flex; align-items:center; gap:9px; height:40px; padding:0 14px; min-width:200px;
+  border-radius:12px; border:1px solid var(--border); background:var(--glass2); color:var(--txt3);
+  cursor:pointer; transition:.2s var(--ease); font-size:13px;
+}
+.search-trigger:hover{background:var(--hover); border-color:var(--txt3);}
+.search-trigger kbd{margin-left:auto; font-family:var(--mono); font-size:10px; padding:2px 6px; border-radius:5px; background:var(--hover); border:1px solid var(--border);}
+@media(max-width:640px){ .search-trigger span, .search-trigger kbd{display:none;} .search-trigger{min-width:0; width:40px; padding:0; justify-content:center;} }
+
+#main{flex:1; min-height:0; display:flex; position:relative;}
+
+/* ---------- Sidebar (hidden by default) ---------- */
+#overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(3px); z-index:49; opacity:0; visibility:hidden; transition:.3s var(--ease);}
+#overlay.show{opacity:1; visibility:visible;}
+#sidebar{
+  position:fixed; top:0; left:0; bottom:0; width:var(--sb-w); z-index:50;
+  background:var(--glass); backdrop-filter:blur(28px) saturate(170%); -webkit-backdrop-filter:blur(28px) saturate(170%);
+  border-right:1px solid var(--border); transform:translateX(-100%); transition:transform .34s var(--ease);
+  display:flex; flex-direction:column; padding-top:env(safe-area-inset-top);
+}
+#sidebar.open{transform:translateX(0); box-shadow:var(--shadow);}
+.sb-head{display:flex; align-items:center; gap:10px; padding:16px 18px; border-bottom:1px solid var(--border2); flex:0 0 auto;}
+.sb-head .brand{font-size:15px;}
+.sb-nav{flex:1; overflow-y:auto; padding:10px 10px 24px; overscroll-behavior:contain;}
+.nav-group{margin-bottom:4px;}
+.nav-group-title{
+  display:flex; align-items:center; gap:8px; padding:9px 12px; font-size:11px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--txt3); cursor:pointer; user-select:none; border-radius:9px; transition:.15s;
+}
+.nav-group-title:hover{color:var(--txt2);}
+.nav-group-title .chev{margin-left:auto; transition:transform .25s var(--ease); width:14px; height:14px;}
+.nav-group.collapsed .chev{transform:rotate(-90deg);}
+.nav-group-items{overflow:hidden; transition:max-height .3s var(--ease), opacity .25s; max-height:600px;}
+.nav-group.collapsed .nav-group-items{max-height:0; opacity:0;}
+.nav-item{
+  display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; cursor:pointer;
+  color:var(--txt2); font-size:13.5px; font-weight:500; transition:.16s var(--ease); position:relative; margin:1px 0;
+}
+.nav-item:hover{background:var(--hover); color:var(--txt); transform:translateX(2px);}
+.nav-item.active{background:var(--grad); color:#fff; box-shadow:0 6px 18px rgba(124,92,255,.35);}
+.nav-item.active .ni-icon{color:#fff;}
+.ni-icon{width:18px; height:18px; flex:0 0 auto; color:var(--txt3);}
+.nav-item .badge{margin-left:auto; font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:20px; background:var(--hover); color:var(--txt2);}
+.nav-item.active .badge{background:rgba(255,255,255,.25); color:#fff;}
+.sb-foot{padding:12px; border-top:1px solid var(--border2); flex:0 0 auto; display:flex; gap:8px; padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.sb-foot .stat{flex:1; text-align:center; padding:8px; border-radius:10px; background:var(--glass2); border:1px solid var(--border2);}
+.sb-foot .stat b{display:block; font-size:15px;} .sb-foot .stat span{font-size:10px; color:var(--txt3);}
+
+@media(min-width:1100px){
+  #sidebar.pinned{transform:translateX(0); box-shadow:none;}
+  #main.pinned{margin-left:var(--sb-w);}
+  #main.pinned ~ #overlay{display:none;}
+}
+
+/* ---------- Content ---------- */
+#content{flex:1; overflow-y:auto; overflow-x:hidden; padding:24px clamp(14px,3vw,40px) 80px; scroll-behavior:smooth;}
+.view{max-width:var(--maxw); margin:0 auto; animation:viewIn .4s var(--ease);}
+@keyframes viewIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+.page-head{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px;}
+.page-head .ph-text h1{margin:0; font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.03em;}
+.page-head .ph-text p{margin:4px 0 0; color:var(--txt2); font-size:13.5px;}
+.page-head .ph-actions{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;}
+
+/* glass card */
+.card{
+  background:var(--glass); backdrop-filter:blur(var(--blur)) saturate(150%); -webkit-backdrop-filter:blur(var(--blur)) saturate(150%);
+  border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.card.pad{padding:20px;}
+.card-sheen::after{content:""; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 16px; border-radius:11px; font-size:13.5px; font-weight:600;
+  border:1px solid var(--border); background:var(--glass2); color:var(--txt); cursor:pointer; transition:.18s var(--ease); white-space:nowrap; font-family:inherit;
+}
+.btn:hover{background:var(--hover); transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.2);}
+.btn:active{transform:scale(.97);}
+.btn svg{width:16px; height:16px;}
+.btn.primary{background:var(--grad); border-color:transparent; color:#fff; box-shadow:0 6px 18px rgba(124,92,255,.4);}
+.btn.primary:hover{box-shadow:0 10px 26px rgba(124,92,255,.5);}
+.btn.danger{color:var(--err); border-color:rgba(255,92,124,.3);}
+.btn.danger:hover{background:rgba(255,92,124,.12);}
+.btn.sm{height:32px; padding:0 11px; font-size:12.5px; border-radius:9px;}
+.btn.ghost{background:transparent; border-color:transparent;}
+.btn:disabled{opacity:.45; cursor:not-allowed;}
+
+/* stat cards grid */
+.stat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; margin-bottom:22px;}
+.stat-card{padding:18px; cursor:pointer; transition:.22s var(--ease);}
+.stat-card:hover{transform:translateY(-3px); box-shadow:0 18px 44px rgba(0,0,0,.35);}
+.stat-card .sc-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.stat-card .sc-icon{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; color:#fff; box-shadow:var(--shadow);}
+.stat-card .sc-icon svg{width:21px; height:21px;}
+.stat-card .sc-val{font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1;}
+.stat-card .sc-label{color:var(--txt2); font-size:13px; margin-top:5px; font-weight:500;}
+.stat-card .sc-trend{font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px;}
+.trend-up{color:var(--ok); background:rgba(39,192,147,.14);}
+.trend-flat{color:var(--txt3); background:var(--hover);}
+
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+@media(max-width:900px){ .grid-2,.grid-3{grid-template-columns:1fr;} }
+
+.section-title{font-size:16px; font-weight:700; letter-spacing:-.02em; margin:0 0 14px; display:flex; align-items:center; gap:9px;}
+.section-title .more{margin-left:auto; font-size:12.5px; color:var(--acc2); cursor:pointer; font-weight:600;}
+
+/* toolbar (list views) */
+.toolbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+.field-search{position:relative; flex:1; min-width:180px;}
+.field-search svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--txt3); pointer-events:none;}
+.input, .select, textarea.input{
+  width:100%; height:40px; padding:0 13px; border-radius:11px; border:1px solid var(--border); background:var(--glass2);
+  color:var(--txt); font-size:13.5px; font-family:inherit; transition:.18s; outline:none;
+}
+.field-search .input{padding-left:38px;}
+.input:focus, .select:focus, textarea.input:focus{border-color:var(--acc1); box-shadow:0 0 0 3px rgba(124,92,255,.18); background:var(--bg2);}
+textarea.input{height:auto; min-height:90px; padding:11px 13px; resize:vertical; line-height:1.55;}
+.select{appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239aa3b8' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:34px; cursor:pointer; width:auto; min-width:120px;}
+.chip-tags{display:flex; gap:6px; flex-wrap:wrap;}
+
+/* data table */
+.table-wrap{overflow-x:auto; border-radius:var(--r-lg);}
+table.data{width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px;}
+table.data th{
+  text-align:left; padding:13px 14px; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--txt3); border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--glass); backdrop-filter:blur(12px); cursor:pointer; white-space:nowrap;
+}
+table.data th .sort{opacity:.4; margin-left:4px;}
+table.data th.sorted .sort{opacity:1; color:var(--acc2);}
+table.data td{padding:13px 14px; border-bottom:1px solid var(--border2); vertical-align:middle;}
+table.data tbody tr{transition:.14s; cursor:pointer;}
+table.data tbody tr:hover{background:var(--hover);}
+table.data tbody tr.sel{background:rgba(124,92,255,.12);}
+.cell-title{font-weight:600; color:var(--txt);}
+.cell-sub{font-size:11.5px; color:var(--txt3);}
+.row-actions{display:flex; gap:4px; opacity:0; transition:.15s;}
+table.data tr:hover .row-actions{opacity:1;}
+@media(hover:none){ .row-actions{opacity:1;} }
+.mini-btn{width:30px; height:30px; border-radius:8px; border:1px solid transparent; background:transparent; color:var(--txt2); cursor:pointer; display:grid; place-items:center; transition:.15s;}
+.mini-btn:hover{background:var(--hover); color:var(--txt);}
+.mini-btn.danger:hover{color:var(--err); background:rgba(255,92,124,.12);}
+.mini-btn svg{width:16px; height:16px;}
+
+.checkbox{width:18px; height:18px; border-radius:6px; border:1.5px solid var(--border); background:var(--glass2); cursor:pointer; display:grid; place-items:center; flex:0 0 auto; transition:.15s;}
+.checkbox.on{background:var(--grad); border-color:transparent;}
+.checkbox svg{width:12px; height:12px; color:#fff; opacity:0;} .checkbox.on svg{opacity:1;}
+
+/* badges / pills */
+.pill{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; background:var(--hover); color:var(--txt2); white-space:nowrap;}
+.pill.dot::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+.pill.ok{color:var(--ok); background:rgba(39,192,147,.14);}
+.pill.warn{color:var(--warn); background:rgba(255,176,32,.14);}
+.pill.err{color:var(--err); background:rgba(255,92,124,.14);}
+.pill.info{color:var(--info); background:rgba(92,157,255,.14);}
+.pill.muted{color:var(--txt3);}
+.tag{font-size:11px; padding:2px 9px; border-radius:7px; background:rgba(124,92,255,.14); color:var(--acc2); font-weight:600;}
+
+/* card list (grid view) */
+.card-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
+.entity-card{padding:16px; cursor:pointer; transition:.22s var(--ease); display:flex; flex-direction:column; gap:10px;}
+.entity-card:hover{transform:translateY(-3px); border-color:var(--acc1);}
+.entity-card .ec-head{display:flex; align-items:flex-start; gap:10px;}
+.entity-card .ec-icon{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; flex:0 0 auto;}
+.entity-card .ec-icon svg{width:19px;height:19px;}
+.entity-card h4{margin:0; font-size:14.5px; font-weight:700; letter-spacing:-.01em;}
+.entity-card .ec-desc{font-size:12.5px; color:var(--txt2); display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:34px;}
+.entity-card .ec-foot{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:auto;}
+.fav-star{cursor:pointer; color:var(--txt3); transition:.15s;}
+.fav-star.on{color:var(--warn);}
+.fav-star:hover{transform:scale(1.2);}
+
+/* empty state */
+.empty{text-align:center; padding:60px 20px; color:var(--txt3);}
+.empty .ic{width:64px; height:64px; margin:0 auto 16px; border-radius:18px; background:var(--glass2); display:grid; place-items:center; border:1px solid var(--border);}
+.empty .ic svg{width:30px; height:30px; color:var(--txt3);}
+.empty h3{color:var(--txt2); margin:0 0 6px; font-size:16px;}
+.empty p{margin:0 0 16px; font-size:13px;}
+
+/* skeleton */
+.skel{background:linear-gradient(90deg,var(--glass2),var(--hover),var(--glass2)); background-size:200% 100%; animation:shimmer 1.3s infinite; border-radius:8px;}
+@keyframes shimmer{to{background-position:-200% 0;}}
+
+/* ---------- Modal / Drawer ---------- */
+#modal-root{position:fixed; inset:0; z-index:70; display:none;}
+#modal-root.show{display:block;}
+.modal-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); animation:fade .25s;}
+@keyframes fade{from{opacity:0;}}
+.drawer{
+  position:absolute; top:0; right:0; bottom:0; width:min(560px,100%); background:var(--bg1);
+  border-left:1px solid var(--border); box-shadow:-20px 0 60px rgba(0,0,0,.4); display:flex; flex-direction:column;
+  animation:slideIn .34s var(--ease); padding-top:env(safe-area-inset-top);
+}
+@keyframes slideIn{from{transform:translateX(100%);}}
+.modal-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(520px,94vw); max-height:88vh;
+  background:var(--bg1); border:1px solid var(--border); border-radius:var(--r-xl); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; animation:pop .3s var(--ease-bounce); overflow:hidden;
+}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.92); opacity:0;}}
+.drawer-head, .modal-head{display:flex; align-items:center; gap:12px; padding:18px 20px; border-bottom:1px solid var(--border); flex:0 0 auto;}
+.drawer-head h3, .modal-head h3{margin:0; font-size:17px; font-weight:700; letter-spacing:-.02em; flex:1;}
+.drawer-body, .modal-body{flex:1; overflow-y:auto; padding:20px; overscroll-behavior:contain;}
+.drawer-foot, .modal-foot{display:flex; gap:10px; padding:16px 20px; border-top:1px solid var(--border); flex:0 0 auto; padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+.drawer-foot .btn, .modal-foot .btn{flex:1; justify-content:center;}
+
+/* form */
+.form-grid{display:grid; gap:15px;}
+.form-row{display:grid; gap:6px;}
+.form-row.two{grid-template-columns:1fr 1fr; gap:12px;}
+@media(max-width:520px){.form-row.two{grid-template-columns:1fr;}}
+.form-row label{font-size:12.5px; font-weight:600; color:var(--txt2);}
+.form-row label .req{color:var(--err);}
+.form-row .hint{font-size:11px; color:var(--txt3);}
+.field-secret{position:relative;}
+.field-secret .input{padding-right:78px; font-family:var(--mono);}
+.field-secret .secret-actions{position:absolute; right:6px; top:6px; display:flex; gap:4px;}
+
+/* rich editor toolbar */
+.rte-toolbar{display:flex; gap:3px; flex-wrap:wrap; padding:6px; background:var(--glass2); border:1px solid var(--border); border-bottom:none; border-radius:11px 11px 0 0;}
+.rte-toolbar button{width:32px; height:32px; border-radius:7px; border:none; background:transparent; color:var(--txt2); cursor:pointer; font-weight:700; font-size:13px; transition:.15s;}
+.rte-toolbar button:hover{background:var(--hover); color:var(--txt);}
+.rte{min-height:140px; max-height:340px; overflow-y:auto; padding:12px 13px; border:1px solid var(--border); border-radius:0 0 11px 11px; background:var(--glass2); outline:none; font-size:13.5px; line-height:1.6;}
+.rte:focus{border-color:var(--acc1);}
+.rte h1,.rte h2,.rte h3{margin:.5em 0 .3em;} .rte ul,.rte ol{padding-left:22px;} .rte code{font-family:var(--mono); background:var(--hover); padding:1px 5px; border-radius:5px; font-size:.92em;}
+.rte blockquote{border-left:3px solid var(--acc1); margin:.5em 0; padding-left:12px; color:var(--txt2);}
+
+/* tabs */
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:18px; overflow-x:auto;}
+.tab{padding:10px 14px; font-size:13.5px; font-weight:600; color:var(--txt2); cursor:pointer; border-bottom:2px solid transparent; transition:.15s; white-space:nowrap;}
+.tab:hover{color:var(--txt);}
+.tab.active{color:var(--txt); border-bottom-color:var(--acc1);}
+
+/* detail view */
+.detail-grid{display:grid; gap:14px;}
+.dv-field{display:grid; gap:3px; padding:12px 0; border-bottom:1px solid var(--border2);}
+.dv-field .k{font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--txt3); font-weight:700;}
+.dv-field .v{font-size:14px; color:var(--txt); white-space:pre-wrap; word-break:break-word;}
+
+/* command palette */
+#cmdk{position:fixed; inset:0; z-index:90; display:none;}
+#cmdk.show{display:block;}
+#cmdk .bd{position:absolute; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(8px);}
+#cmdk .panel{position:absolute; top:13vh; left:50%; transform:translateX(-50%); width:min(620px,94vw); background:var(--bg1); border:1px solid var(--border); border-radius:var(--r-xl); box-shadow:var(--shadow); overflow:hidden; animation:pop .25s var(--ease);}
+#cmdk .cmd-input{display:flex; align-items:center; gap:11px; padding:16px 18px; border-bottom:1px solid var(--border);}
+#cmdk .cmd-input svg{width:20px; height:20px; color:var(--txt3);}
+#cmdk .cmd-input input{flex:1; background:none; border:none; outline:none; color:var(--txt); font-size:16px; font-family:inherit;}
+#cmdk .cmd-results{max-height:54vh; overflow-y:auto; padding:8px;}
+.cmd-group-label{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--txt3); padding:10px 12px 5px;}
+.cmd-item{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.cmd-item .ci-ic{width:20px; height:20px; color:var(--txt2); flex:0 0 auto;}
+.cmd-item.active{background:var(--grad); color:#fff;} .cmd-item.active .ci-ic{color:#fff;}
+.cmd-item .ci-sub{font-size:11px; color:var(--txt3); margin-left:auto;} .cmd-item.active .ci-sub{color:rgba(255,255,255,.8);}
+
+/* toast */
+#toasts{position:fixed; bottom:calc(20px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:100; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:100%; padding:0 16px;}
+.toast{
+  pointer-events:auto; display:flex; align-items:center; gap:11px; padding:12px 16px; border-radius:13px; background:var(--glass);
+  backdrop-filter:blur(20px) saturate(160%); border:1px solid var(--border); box-shadow:var(--shadow); font-size:13.5px; font-weight:500;
+  animation:toastIn .35s var(--ease-bounce); max-width:440px;
+}
+.toast.out{animation:toastOut .3s var(--ease) forwards;}
+@keyframes toastIn{from{transform:translateY(20px); opacity:0;}}
+@keyframes toastOut{to{transform:translateY(20px); opacity:0;}}
+.toast .t-ic{width:20px; height:20px; flex:0 0 auto;}
+.toast.ok .t-ic{color:var(--ok);} .toast.err .t-ic{color:var(--err);} .toast.info .t-ic{color:var(--info);} .toast.warn .t-ic{color:var(--warn);}
+.toast .t-undo{margin-left:6px; color:var(--acc2); font-weight:700; cursor:pointer;}
+
+/* offline banner */
+#offline-banner{position:fixed; top:0; left:0; right:0; z-index:110; background:var(--warn); color:#1a1205; text-align:center; padding:7px; font-size:12.5px; font-weight:700; transform:translateY(-100%); transition:.3s var(--ease);}
+#offline-banner.show{transform:none;}
+
+/* charts */
+.chart-bars{display:flex; align-items:flex-end; gap:8px; height:160px; padding-top:10px;}
+.chart-bars .bar{flex:1; background:var(--grad); border-radius:7px 7px 3px 3px; min-height:4px; position:relative; transition:height .6s var(--ease); cursor:pointer;}
+.chart-bars .bar:hover{filter:brightness(1.15);}
+.chart-bars .bar .bl{position:absolute; bottom:-22px; left:0; right:0; text-align:center; font-size:10px; color:var(--txt3);}
+.chart-bars .bar .bv{position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:11px; font-weight:700; opacity:0; transition:.2s;}
+.chart-bars .bar:hover .bv{opacity:1;}
+.hbar{display:flex; align-items:center; gap:10px; margin-bottom:11px;}
+.hbar .hl{width:120px; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.hbar .ht{flex:1; height:10px; border-radius:6px; background:var(--hover); overflow:hidden;}
+.hbar .ht i{display:block; height:100%; background:var(--grad); border-radius:6px; transition:width .8s var(--ease);}
+.hbar .hv{font-size:12px; font-weight:700; color:var(--txt2); width:36px; text-align:right;}
+
+/* progress ring / meter */
+.meter{height:10px; border-radius:6px; background:var(--hover); overflow:hidden; margin:6px 0;}
+.meter i{display:block; height:100%; background:var(--grad); transition:width .8s var(--ease);}
+.meter.warn i{background:var(--grad-warm);}
+
+/* activity feed */
+.feed-item{display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--border2);}
+.feed-item:last-child{border-bottom:none;}
+.feed-dot{width:32px; height:32px; border-radius:10px; flex:0 0 auto; display:grid; place-items:center; background:var(--glass2); border:1px solid var(--border2);}
+.feed-dot svg{width:15px; height:15px;}
+.feed-body{flex:1; min-width:0;}
+.feed-body .ft{font-size:13px; font-weight:500;}
+.feed-body .ft b{font-weight:700;}
+.feed-body .fm{font-size:11px; color:var(--txt3); margin-top:2px;}
+
+/* settings */
+.set-row{display:flex; align-items:center; gap:14px; padding:15px 0; border-bottom:1px solid var(--border2);}
+.set-row .sr-text{flex:1; min-width:0;}
+.set-row .sr-text b{display:block; font-size:14px;}
+.set-row .sr-text span{font-size:12.5px; color:var(--txt2);}
+.switch{width:46px; height:27px; border-radius:20px; background:var(--hover); border:1px solid var(--border); cursor:pointer; position:relative; transition:.25s; flex:0 0 auto;}
+.switch.on{background:var(--grad); border-color:transparent;}
+.switch::after{content:""; position:absolute; top:2px; left:2px; width:21px; height:21px; border-radius:50%; background:#fff; transition:.25s var(--ease); box-shadow:0 2px 5px rgba(0,0,0,.3);}
+.switch.on::after{left:21px;}
+.seg{display:inline-flex; background:var(--glass2); border:1px solid var(--border); border-radius:11px; padding:3px; gap:2px;}
+.seg button{padding:7px 14px; border-radius:8px; border:none; background:transparent; color:var(--txt2); font-size:12.5px; font-weight:600; cursor:pointer; transition:.18s; font-family:inherit;}
+.seg button.active{background:var(--grad); color:#fff;}
+
+.kv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px;}
+.kv{padding:14px; border-radius:13px; background:var(--glass2); border:1px solid var(--border2);}
+.kv .kk{font-size:11px; color:var(--txt3); text-transform:uppercase; letter-spacing:.05em; font-weight:700;}
+.kv .kvv{font-size:20px; font-weight:800; margin-top:5px;}
+
+.divider{height:1px; background:var(--border); margin:18px 0;}
+.muted{color:var(--txt3);} .small{font-size:12px;} .mono{font-family:var(--mono);}
+.flex{display:flex;} .ac{align-items:center;} .jc{justify-content:center;} .jsb{justify-content:space-between;} .gap{gap:10px;} .wrap{flex-wrap:wrap;}
+.mt{margin-top:16px;} .mb{margin-bottom:16px;}
+.bulk-bar{display:flex; align-items:center; gap:12px; padding:11px 16px; border-radius:13px; background:var(--grad); color:#fff; margin-bottom:14px; animation:viewIn .3s; box-shadow:0 8px 24px rgba(124,92,255,.4);}
+.bulk-bar .btn{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.25); color:#fff;}
+.bulk-bar .btn:hover{background:rgba(255,255,255,.28);}
+
+.quick-actions{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+.qa{padding:16px; border-radius:14px; background:var(--glass2); border:1px solid var(--border2); cursor:pointer; transition:.2s var(--ease); display:flex; flex-direction:column; gap:10px;}
+.qa:hover{transform:translateY(-3px); border-color:var(--acc1); background:var(--glass);}
+.qa .qa-ic{width:40px; height:40px; border-radius:12px; background:var(--grad); display:grid; place-items:center; color:#fff;}
+.qa b{font-size:13.5px;} .qa span{font-size:11.5px; color:var(--txt3);}
+
+.no-scroll{overflow:hidden;}
+.fade-in{animation:viewIn .4s var(--ease);}
+@media print{ #sidebar,#topbar,.page-head .ph-actions{display:none;} }
+</style>
+</head>
+<body>
+<div id="bg-mesh"><i></i></div>
+<div id="offline-banner">⚡ You're offline — Hermes works fully offline. Changes save locally.</div>
+
+<div id="app">
+  <header id="topbar">
+    <button class="icon-btn" id="menu-btn" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>Hermes<small>AI Operations Hub</small></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <button class="search-trigger" id="search-trigger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <span>Search everything…</span><kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar">
+      <div class="sb-head">
+        <div class="brand"><div class="logo">H</div><div>Hermes<small>v1.0 · Local</small></div></div>
+        <button class="icon-btn sm" id="pin-btn" title="Pin sidebar" style="margin-left:auto;width:34px;height:34px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4v6l-2 4h10l-2-4V4M12 18v3M8 4h8"/></svg>
+        </button>
+      </div>
+      <nav class="sb-nav" id="sb-nav"></nav>
+      <div class="sb-foot" id="sb-foot"></div>
+    </aside>
+    <div id="content"><div class="view" id="view"></div></div>
+  </div>
+</div>
+
+<div id="overlay"></div>
+<div id="modal-root"></div>
+<div id="cmdk"><div class="bd"></div><div class="panel">
+  <div class="cmd-input">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+    <input id="cmdk-input" placeholder="Type a command or search…" autocomplete="off" />
+    <kbd style="font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;background:var(--hover);border:1px solid var(--border);">ESC</kbd>
+  </div>
+  <div class="cmd-results" id="cmdk-results"></div>
+</div></div>
+<div id="toasts"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   HERMES AI OPERATIONS HUB — Application Engine
+   Local-first. IndexedDB + LocalStorage. Schema-driven CRUD.
+   ============================================================ */
+
+/* ---------- ICONS (inline SVG paths) ---------- */
+const ICONS = {
+  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.5 12.5 7-7M16 6l2 2M14 8l2 2"/>',
+  provider:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',
+  model:'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  skill:'<path d="M12 2 9 9l-7 .5 5.5 4.5L5.5 21 12 17l6.5 4-2-7L22 9.5 15 9 12 2Z"/>',
+  update:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
+  usage:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  agent:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  template:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+  team:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14c3 0 6 1.5 6 5"/>',
+  teamagent:'<circle cx="12" cy="7" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="6" r="2"/>',
+  knowledge:'<path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M19 17H6a2 2 0 0 0-2 2"/>',
+  sop:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  note:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+  prompt:'<path d="M4 4h16v12H7l-3 3V4Z"/><path d="M8 9h8M8 12h5"/>',
+  analytics:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/>',
+  edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  archive:'<rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M10 13h4"/>',
+  star:'<path d="M12 2 9 9l-7 .5 5.5 4.5L5.5 21 12 17l6.5 4-2-7L22 9.5 15 9 12 2Z"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M9.9 5C10.6 4.8 11.3 4.7 12 5c6 0 10 7 10 7a18 18 0 0 1-3 3.6M6 6.5A18 18 0 0 0 2 12s4 7 10 7c1.6 0 3-.3 4.2-.9M2 2l20 20M9.5 9.5a3 3 0 0 0 4 4"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chevron:'<path d="M6 9l6 6 6-6"/>',
+  export:'<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
+  import:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  upload:'<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
+  filter:'<path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  shield:'<path d="M12 2 4 5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5l-8-3Z"/>',
+  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 6.5 19h11Z"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
+  pin:'<path d="M9 4v6l-2 4h10l-2-4V4M12 18v3M8 4h8"/>',
+  graph:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6.5 7.5 11 16M17.5 7.5 13 16M7 6h10"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  warn:'<path d="M12 2 2 20h20L12 2Z"/><path d="M12 9v5M12 17h.01"/>',
+  history:'<path d="M3 3v6h6M3 9a9 9 0 1 1 1 4"/><path d="M12 7v5l3 2"/>',
+  rocket:'<path d="M5 13c-2 1-3 5-3 5s4-1 5-3M12 15l-3-3c1-5 4-8 9-9 .5 4-2 8-9 9M9 12l-2 5M15 12l-2 2"/>',
+  tag:'<path d="M3 7v5l9 9 7-7-9-9H3Z"/><circle cx="7" cy="11" r="1.5"/>',
+  play:'<path d="M6 4l14 8-14 8V4Z"/>',
+  beaker:'<path d="M9 3v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8M7 14h10"/>',
+  folder:'<path d="M4 5h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>',
+  bookmark:'<path d="M6 3h12v18l-6-4-6 4V3Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+};
+function svg(name, cls){ return `<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`; }
+
+/* ---------- UTILITIES ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const uid = ()=> 'h_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const now = ()=> Date.now();
+const esc = (s)=> String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const debounce = (fn,ms=220)=>{let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a),ms);};};
+function fmtDate(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }
+function fmtRel(ts){ if(!ts) return '—'; const s=(now()-ts)/1000; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<604800)return Math.floor(s/86400)+'d ago'; return fmtDate(ts);}
+function bytes(n){ if(n<1024)return n+' B'; if(n<1048576)return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB'; }
+function copyText(t){ navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard','ok')).catch(()=>toast('Copy failed','err')); }
+function maskKey(k){ if(!k) return ''; const s=String(k); if(s.length<=8) return '••••'; return s.slice(0,4)+'••••••••'+s.slice(-4); }
+function stripHtml(h){ const d=document.createElement('div'); d.innerHTML=h||''; return (d.textContent||'').trim(); }
+function downloadFile(name, content, type='application/json'){
+  const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ============================================================
+   STORAGE SERVICE — Abstraction layer
+   Provider interface enables future Supabase/PostgreSQL/REST
+   without touching UI. Current provider: IndexedDB.
+   ============================================================ */
+const STORES = ['apikeys','providers','models','skills','skillupdates','skillusage','agents','templates','teams','teamagents','knowledge','sops','notes','prompts','workflows','activity','meta'];
+
+class IndexedDBProvider {
+  constructor(){ this.name='IndexedDB'; this.db=null; this.dbName='hermes_hub'; this.version=1; }
+  async init(){
+    return new Promise((res,rej)=>{
+      const req=indexedDB.open(this.dbName,this.version);
+      req.onupgradeneeded=(e)=>{ const db=e.target.result; STORES.forEach(s=>{ if(!db.objectStoreNames.contains(s)) db.createObjectStore(s,{keyPath:'id'}); }); };
+      req.onsuccess=(e)=>{ this.db=e.target.result; res(true); };
+      req.onerror=(e)=>rej(e.target.error);
+    });
+  }
+  _tx(store,mode='readonly'){ return this.db.transaction(store,mode).objectStore(store); }
+  getAll(store){ return new Promise((res,rej)=>{ const r=this._tx(store).getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); }); }
+  get(store,id){ return new Promise((res,rej)=>{ const r=this._tx(store).get(id); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+  put(store,obj){ return new Promise((res,rej)=>{ const r=this._tx(store,'readwrite').put(obj); r.onsuccess=()=>res(obj); r.onerror=()=>rej(r.error); }); }
+  delete(store,id){ return new Promise((res,rej)=>{ const r=this._tx(store,'readwrite').delete(id); r.onsuccess=()=>res(true); r.onerror=()=>rej(r.error); }); }
+  clear(store){ return new Promise((res,rej)=>{ const r=this._tx(store,'readwrite').clear(); r.onsuccess=()=>res(true); r.onerror=()=>rej(r.error); }); }
+  async count(store){ return (await this.getAll(store)).length; }
+}
+
+/* LocalStorage fallback provider (same interface) — used if IndexedDB unavailable */
+class LocalStorageProvider {
+  constructor(){ this.name='LocalStorage'; this.prefix='hermes_'; }
+  async init(){ return true; }
+  _read(s){ try{ return JSON.parse(localStorage.getItem(this.prefix+s)||'[]'); }catch{ return []; } }
+  _write(s,arr){ localStorage.setItem(this.prefix+s, JSON.stringify(arr)); }
+  async getAll(s){ return this._read(s); }
+  async get(s,id){ return this._read(s).find(x=>x.id===id); }
+  async put(s,obj){ const a=this._read(s); const i=a.findIndex(x=>x.id===obj.id); if(i>=0)a[i]=obj; else a.push(obj); this._write(s,a); return obj; }
+  async delete(s,id){ this._write(s, this._read(s).filter(x=>x.id!==id)); return true; }
+  async clear(s){ this._write(s,[]); return true; }
+  async count(s){ return this._read(s).length; }
+}
+
+/* Future provider stubs (illustrative — implement same interface to migrate) */
+/* class SupabaseProvider {...}  class PostgresRestProvider {...}  class FirebaseProvider {...} */
+
+class StorageService {
+  constructor(){ this.provider=null; this.mode='indexeddb'; this.cache={}; }
+  async init(){
+    const pref = LS.get('storageMode','indexeddb');
+    try{
+      if(pref==='localstorage' || !('indexedDB' in window)) throw new Error('use ls');
+      this.provider=new IndexedDBProvider(); await this.provider.init(); this.mode='indexeddb';
+    }catch(e){
+      this.provider=new LocalStorageProvider(); await this.provider.init(); this.mode='localstorage';
+    }
+    // warm cache
+    for(const s of STORES){ this.cache[s]=await this.provider.getAll(s); }
+    return this.mode;
+  }
+  all(store){ return this.cache[store]||[]; }
+  one(store,id){ return (this.cache[store]||[]).find(x=>x.id===id); }
+  async save(store,obj){
+    await this.provider.put(store,obj);
+    const a=this.cache[store]||(this.cache[store]=[]); const i=a.findIndex(x=>x.id===obj.id);
+    if(i>=0)a[i]=obj; else a.push(obj); return obj;
+  }
+  async remove(store,id){ await this.provider.delete(store,id); this.cache[store]=(this.cache[store]||[]).filter(x=>x.id!==id); }
+  async clearStore(store){ await this.provider.clear(store); this.cache[store]=[]; }
+  async clearAll(){ for(const s of STORES) await this.clearStore(s); }
+  count(store){ return (this.cache[store]||[]).length; }
+  totalRecords(){ return STORES.filter(s=>s!=='meta').reduce((n,s)=>n+this.count(s),0); }
+  async estimate(){ if(navigator.storage?.estimate){ return await navigator.storage.estimate(); } return {usage:0,quota:0}; }
+}
+
+/* Tiny LocalStorage settings helper */
+const LS = {
+  get(k,def){ try{ const v=localStorage.getItem('hermes_set_'+k); return v===null?def:JSON.parse(v); }catch{ return def; } },
+  set(k,v){ localStorage.setItem('hermes_set_'+k, JSON.stringify(v)); },
+};
+
+const DB = new StorageService();
+
+/* ============================================================
+   SCHEMA — every entity defined once; drives all CRUD/UI
+   field types: text, textarea, rich, number, select, multiselect,
+   tags, secret, date, currency, slider, relation, json
+   ============================================================ */
+const STATUS_OPTS = ['Active','Draft','Testing','Deprecated','Archived','Inactive'];
+const ENV_OPTS = ['Production','Staging','Development','Sandbox','Local'];
+const COMPLEX_OPTS = ['Trivial','Low','Medium','High','Expert'];
+
+const SCHEMA = {
+  apikeys:{
+    label:'API Keys', singular:'API Key', icon:'key', store:'apikeys', color:'#7c5cff',
+    title:'name', desc:'notes',
+    fields:[
+      {k:'name', label:'Key Name', type:'text', req:true, list:true},
+      {k:'provider', label:'Provider', type:'relation', store:'providers', list:true},
+      {k:'category', label:'Provider Category', type:'select', opts:['LLM','Image','Audio','Embedding','Vector DB','Search','Other']},
+      {k:'apiKey', label:'API Key / Secret', type:'secret', req:true},
+      {k:'environment', label:'Environment', type:'select', opts:ENV_OPTS, list:true},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'owner', label:'Owner', type:'text'},
+      {k:'budget', label:'Monthly Budget (USD)', type:'currency'},
+      {k:'rateLimit', label:'Rate Limit (req/min)', type:'number'},
+      {k:'expires', label:'Expiration Date', type:'date', list:true},
+      {k:'rotationDays', label:'Rotation Reminder (days)', type:'number'},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Usage Notes', type:'textarea'},
+    ],
+  },
+  providers:{
+    label:'Providers', singular:'Provider', icon:'provider', store:'providers', color:'#00d4ff',
+    title:'name', desc:'description',
+    fields:[
+      {k:'name', label:'Provider Name', type:'text', req:true, list:true},
+      {k:'category', label:'Category', type:'select', opts:['LLM','Image','Audio','Embedding','Multimodal','Infrastructure','Other'], list:true},
+      {k:'website', label:'Website', type:'text'},
+      {k:'docsUrl', label:'Docs URL', type:'text'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'description', label:'Description', type:'textarea'},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  models:{
+    label:'Models', singular:'Model', icon:'model', store:'models', color:'#ff6ad5',
+    title:'name', desc:'notes',
+    fields:[
+      {k:'name', label:'Model Name', type:'text', req:true, list:true},
+      {k:'provider', label:'Provider', type:'relation', store:'providers', list:true},
+      {k:'modelId', label:'Model ID', type:'text', mono:true, list:true},
+      {k:'contextWindow', label:'Context Window (tokens)', type:'number'},
+      {k:'maxTokens', label:'Max Output Tokens', type:'number'},
+      {k:'capabilities', label:'Capabilities', type:'multiselect', opts:['Text','Vision','Function Calling','JSON Mode','Reasoning','Audio','Code','Embeddings','Long Context']},
+      {k:'inputPrice', label:'Input $/1M tokens', type:'currency'},
+      {k:'outputPrice', label:'Output $/1M tokens', type:'currency'},
+      {k:'latency', label:'Latency', type:'select', opts:['Very Fast','Fast','Medium','Slow']},
+      {k:'quality', label:'Quality Rating (1-10)', type:'slider', min:1, max:10},
+      {k:'reasoning', label:'Reasoning Rating (1-10)', type:'slider', min:1, max:10},
+      {k:'useCases', label:'Recommended Use Cases', type:'textarea'},
+      {k:'docsUrl', label:'Documentation URL', type:'text'},
+      {k:'version', label:'Version', type:'text'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  skills:{
+    label:'Skills Library', singular:'Skill', icon:'skill', store:'skills', color:'#7c5cff',
+    title:'name', desc:'purpose', versioned:true, favoritable:true,
+    fields:[
+      {k:'name', label:'Skill Name', type:'text', req:true, list:true},
+      {k:'category', label:'Category', type:'select', opts:['Automation','Analysis','Generation','Research','Communication','Data','Integration','Coding','Other'], list:true},
+      {k:'purpose', label:'Purpose', type:'text'},
+      {k:'description', label:'Description', type:'rich'},
+      {k:'instructions', label:'Instructions', type:'rich'},
+      {k:'inputs', label:'Inputs', type:'textarea'},
+      {k:'outputs', label:'Outputs', type:'textarea'},
+      {k:'dependencies', label:'Dependencies', type:'tags'},
+      {k:'relatedAgents', label:'Related Agents', type:'multirelation', store:'agents'},
+      {k:'relatedTeams', label:'Related Teams', type:'multirelation', store:'teams'},
+      {k:'complexity', label:'Complexity', type:'select', opts:COMPLEX_OPTS, list:true},
+      {k:'examples', label:'Examples', type:'rich'},
+      {k:'successRate', label:'Success Rate (%)', type:'slider', min:0, max:100, list:true},
+      {k:'usageCount', label:'Usage Count', type:'number'},
+      {k:'owner', label:'Owner', type:'text'},
+      {k:'version', label:'Version', type:'text', default:'1.0.0'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  skillupdates:{
+    label:'Skill Updates', singular:'Skill Update', icon:'update', store:'skillupdates', color:'#00d4ff',
+    title:'summary', desc:'reason',
+    fields:[
+      {k:'skill', label:'Skill', type:'relation', store:'skills', req:true, list:true},
+      {k:'version', label:'Version', type:'text', list:true},
+      {k:'author', label:'Author', type:'text', list:true},
+      {k:'summary', label:'Change Summary', type:'text', req:true, list:true},
+      {k:'reason', label:'Reason', type:'textarea'},
+      {k:'impact', label:'Impact', type:'select', opts:['Patch','Minor','Major','Breaking'], list:true, badge:true},
+      {k:'before', label:'Before', type:'textarea'},
+      {k:'after', label:'After', type:'textarea'},
+      {k:'testing', label:'Testing Notes', type:'textarea'},
+      {k:'deployment', label:'Deployment Notes', type:'textarea'},
+      {k:'rollback', label:'Rollback Notes', type:'textarea'},
+      {k:'status', label:'Status', type:'select', opts:['Proposed','Tested','Deployed','Rolled Back'], list:true},
+    ],
+  },
+  skillusage:{
+    label:'Skill Usage', singular:'Usage Doc', icon:'usage', store:'skillusage', color:'#ff6ad5',
+    title:'useCase', desc:'businessPurpose',
+    fields:[
+      {k:'skill', label:'Skill', type:'relation', store:'skills', req:true, list:true},
+      {k:'useCase', label:'Use Case', type:'text', req:true, list:true},
+      {k:'workflow', label:'Workflow', type:'textarea'},
+      {k:'promptExample', label:'Prompt Example', type:'textarea'},
+      {k:'inputExample', label:'Input Example', type:'textarea'},
+      {k:'outputExample', label:'Output Example', type:'textarea'},
+      {k:'businessPurpose', label:'Business Purpose', type:'textarea'},
+      {k:'bestPractices', label:'Best Practices', type:'rich'},
+      {k:'limitations', label:'Limitations', type:'textarea'},
+      {k:'knownIssues', label:'Known Issues', type:'textarea'},
+      {k:'tips', label:'Tips', type:'textarea'},
+      {k:'teams', label:'Associated Teams', type:'multirelation', store:'teams'},
+      {k:'agents', label:'Associated Agents', type:'multirelation', store:'agents'},
+      {k:'references', label:'References', type:'textarea'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  agents:{
+    label:'Individual Agents', singular:'Agent', icon:'agent', store:'agents', color:'#27c093', versioned:true, favoritable:true,
+    title:'name', desc:'purpose',
+    fields:[
+      {k:'name', label:'Agent Name', type:'text', req:true, list:true},
+      {k:'role', label:'Role', type:'text', list:true},
+      {k:'purpose', label:'Purpose', type:'text'},
+      {k:'description', label:'Description', type:'rich'},
+      {k:'systemPrompt', label:'System Prompt', type:'textarea'},
+      {k:'instructions', label:'Instructions', type:'rich'},
+      {k:'model', label:'Model', type:'relation', store:'models', list:true},
+      {k:'temperature', label:'Temperature', type:'slider', min:0, max:2, step:0.1},
+      {k:'skills', label:'Skills', type:'multirelation', store:'skills'},
+      {k:'tools', label:'Tools', type:'tags'},
+      {k:'knowledgeSources', label:'Knowledge Sources', type:'multirelation', store:'knowledge'},
+      {k:'dependencies', label:'Dependencies', type:'tags'},
+      {k:'goals', label:'Goals', type:'textarea'},
+      {k:'workflows', label:'Workflows', type:'tags'},
+      {k:'version', label:'Version', type:'text', default:'1.0.0'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  templates:{
+    label:'Agent Templates', singular:'Template', icon:'template', store:'templates', color:'#5c9dff',
+    title:'name', desc:'description',
+    fields:[
+      {k:'name', label:'Template Name', type:'text', req:true, list:true},
+      {k:'category', label:'Category', type:'select', opts:['Support','Sales','Research','Engineering','Content','Operations','Other'], list:true},
+      {k:'description', label:'Description', type:'textarea'},
+      {k:'systemPrompt', label:'System Prompt', type:'textarea'},
+      {k:'suggestedModel', label:'Suggested Model', type:'relation', store:'models'},
+      {k:'suggestedSkills', label:'Suggested Skills', type:'multirelation', store:'skills'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  teams:{
+    label:'Teams', singular:'Team', icon:'team', store:'teams', color:'#ffb020',
+    title:'name', desc:'description',
+    fields:[
+      {k:'name', label:'Team Name', type:'text', req:true, list:true},
+      {k:'department', label:'Department', type:'text', list:true},
+      {k:'manager', label:'Manager', type:'text', list:true},
+      {k:'description', label:'Description', type:'textarea'},
+      {k:'goals', label:'Goals', type:'textarea'},
+      {k:'responsibilities', label:'Responsibilities', type:'textarea'},
+      {k:'skills', label:'Assigned Skills', type:'multirelation', store:'skills'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  teamagents:{
+    label:'Team Agents', singular:'Team Agent', icon:'teamagent', store:'teamagents', color:'#7c5cff', versioned:true,
+    title:'name', desc:'purpose',
+    fields:[
+      {k:'name', label:'Agent Name', type:'text', req:true, list:true},
+      {k:'team', label:'Team', type:'relation', store:'teams', req:true, list:true},
+      {k:'purpose', label:'Purpose', type:'text'},
+      {k:'description', label:'Description', type:'textarea'},
+      {k:'systemPrompt', label:'System Prompt', type:'textarea'},
+      {k:'instructions', label:'Instructions', type:'rich'},
+      {k:'model', label:'Model', type:'relation', store:'models', list:true},
+      {k:'temperature', label:'Temperature', type:'slider', min:0, max:2, step:0.1},
+      {k:'tools', label:'Tools', type:'tags'},
+      {k:'skills', label:'Skills', type:'multirelation', store:'skills'},
+      {k:'knowledgeSources', label:'Knowledge Sources', type:'multirelation', store:'knowledge'},
+      {k:'memoryStrategy', label:'Memory Strategy', type:'select', opts:['None','Short-term','Long-term','Vector','Hybrid']},
+      {k:'workflows', label:'Workflows', type:'tags'},
+      {k:'owner', label:'Owner', type:'text'},
+      {k:'version', label:'Version', type:'text', default:'1.0.0'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  knowledge:{
+    label:'Knowledge Base', singular:'Document', icon:'knowledge', store:'knowledge', color:'#00d4ff', favoritable:true,
+    title:'title', desc:'summary',
+    fields:[
+      {k:'title', label:'Title', type:'text', req:true, list:true},
+      {k:'folder', label:'Folder', type:'text', list:true},
+      {k:'type', label:'Type', type:'select', opts:['Documentation','Architecture','Research','Reference','Guide','Spec'], list:true},
+      {k:'summary', label:'Summary', type:'text'},
+      {k:'content', label:'Content', type:'rich'},
+      {k:'crossRefs', label:'Cross References', type:'tags'},
+      {k:'version', label:'Version', type:'text'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+    ],
+  },
+  sops:{
+    label:'SOPs', singular:'SOP', icon:'sop', store:'sops', color:'#27c093',
+    title:'title', desc:'summary',
+    fields:[
+      {k:'title', label:'SOP Title', type:'text', req:true, list:true},
+      {k:'category', label:'Category', type:'text', list:true},
+      {k:'owner', label:'Owner', type:'text', list:true},
+      {k:'summary', label:'Summary', type:'text'},
+      {k:'steps', label:'Procedure Steps', type:'rich'},
+      {k:'version', label:'Version', type:'text'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+      {k:'notes', label:'Notes', type:'textarea'},
+    ],
+  },
+  notes:{
+    label:'Notes', singular:'Note', icon:'note', store:'notes', color:'#ffb020', favoritable:true,
+    title:'title', desc:'content',
+    fields:[
+      {k:'title', label:'Title', type:'text', req:true, list:true},
+      {k:'content', label:'Content', type:'rich'},
+      {k:'pinned', label:'Pinned', type:'bool', list:true},
+      {k:'tags', label:'Tags', type:'tags'},
+    ],
+  },
+  prompts:{
+    label:'Prompt Library', singular:'Prompt', icon:'prompt', store:'prompts', color:'#ff6ad5', versioned:true, favoritable:true,
+    title:'name', desc:'description',
+    fields:[
+      {k:'name', label:'Prompt Name', type:'text', req:true, list:true},
+      {k:'category', label:'Category', type:'select', opts:['System','Few-shot','Chain-of-Thought','Extraction','Generation','Classification','Other'], list:true},
+      {k:'description', label:'Description', type:'text'},
+      {k:'content', label:'Prompt Content', type:'textarea', req:true},
+      {k:'variables', label:'Variables', type:'tags'},
+      {k:'expectedOutput', label:'Expected Output', type:'textarea'},
+      {k:'recommendedModels', label:'Recommended Models', type:'multirelation', store:'models'},
+      {k:'performanceNotes', label:'Performance Notes', type:'textarea'},
+      {k:'examples', label:'Examples', type:'rich'},
+      {k:'version', label:'Version', type:'text', default:'1.0.0'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+    ],
+  },
+  workflows:{
+    label:'Workflows', singular:'Workflow', icon:'bolt', store:'workflows', color:'#5c9dff',
+    title:'name', desc:'description',
+    fields:[
+      {k:'name', label:'Workflow Name', type:'text', req:true, list:true},
+      {k:'description', label:'Description', type:'textarea'},
+      {k:'steps', label:'Steps', type:'rich'},
+      {k:'agents', label:'Agents', type:'multirelation', store:'agents'},
+      {k:'skills', label:'Skills', type:'multirelation', store:'skills'},
+      {k:'status', label:'Status', type:'select', opts:STATUS_OPTS, list:true, badge:true},
+      {k:'tags', label:'Tags', type:'tags'},
+    ],
+  },
+};
+
+/* ---------- NAVIGATION STRUCTURE ---------- */
+const NAV = [
+  {type:'item', id:'dashboard', label:'Dashboard', icon:'dashboard'},
+  {type:'group', label:'API Management', icon:'key', items:[
+    {id:'apikeys', label:'API Keys', icon:'key'},
+    {id:'providers', label:'Providers', icon:'provider'},
+    {id:'models', label:'Models', icon:'model'},
+  ]},
+  {type:'group', label:'Hermes Skills', icon:'skill', items:[
+    {id:'skills', label:'Skills Library', icon:'skill'},
+    {id:'skillupdates', label:'Skill Updates', icon:'update'},
+    {id:'skillusage', label:'Skill Usage', icon:'usage'},
+    {id:'skillgraph', label:'Skill Graph', icon:'graph'},
+  ]},
+  {type:'group', label:'Agents', icon:'agent', items:[
+    {id:'agents', label:'Individual Agents', icon:'agent'},
+    {id:'templates', label:'Agent Templates', icon:'template'},
+  ]},
+  {type:'group', label:'Teams', icon:'team', items:[
+    {id:'teams', label:'Teams', icon:'team'},
+    {id:'teamagents', label:'Team Agents', icon:'teamagent'},
+  ]},
+  {type:'group', label:'Knowledge', icon:'knowledge', items:[
+    {id:'knowledge', label:'Knowledge Base', icon:'knowledge'},
+    {id:'sops', label:'SOPs', icon:'sop'},
+    {id:'notes', label:'Notes', icon:'note'},
+  ]},
+  {type:'group', label:'Prompts', icon:'prompt', items:[
+    {id:'prompts', label:'Prompt Library', icon:'prompt'},
+    {id:'workflows', label:'Workflows', icon:'bolt'},
+  ]},
+  {type:'item', id:'analytics', label:'Analytics', icon:'analytics'},
+  {type:'item', id:'settings', label:'Settings', icon:'settings'},
+];
+
+/* ---------- APP STATE ---------- */
+const State = {
+  route:'dashboard', params:{},
+  view:LS.get('defaultView','list'), // list | grid
+  sort:{key:'updatedAt', dir:-1},
+  filters:{q:'', status:'', extra:''},
+  selection:new Set(),
+  undoStack:[], redoStack:[],
+  ready:false,
+};
+
+/* ---------- FAVORITES / PINS (localStorage) ---------- */
+const Favorites = {
+  key:'favorites', pkey:'pinned',
+  list(){ return LS.get(this.key,{}); },
+  has(store,id){ return !!(this.list()[store+':'+id]); },
+  toggle(store,id){ const f=this.list(); const k=store+':'+id; if(f[k])delete f[k]; else f[k]={store,id,at:now()}; LS.set(this.key,f); return !!f[k]; },
+  all(){ return Object.values(this.list()); },
+  pins(){ return LS.get(this.pkey,[]); },
+  togglePin(store,id){ let p=this.pins(); const k=store+':'+id; if(p.includes(k))p=p.filter(x=>x!==k); else p.unshift(k); LS.set(this.pkey,p.slice(0,12)); return p.includes(k); },
+};
+
+/* ---------- ACTIVITY LOG ---------- */
+async function logActivity(action, store, id, label){
+  const a={ id:uid(), action, store, recId:id, label:label||'', at:now() };
+  await DB.save('activity', a);
+}
+function recentActivity(n=20){ return [...DB.all('activity')].sort((a,b)=>b.at-a.at).slice(0,n); }
+
+/* ============================================================
+   CRUD CORE
+   ============================================================ */
+function blankRecord(type){
+  const s=SCHEMA[type]; const r={ id:uid(), createdAt:now(), updatedAt:now(), _versions:[] };
+  s.fields.forEach(f=>{ r[f.k] = f.default!==undefined ? f.default : (['tags','multiselect','multirelation','capabilities'].includes(f.type)?[]:(f.type==='bool'?false:'')); });
+  return r;
+}
+async function saveRecord(type, rec, isNew){
+  const s=SCHEMA[type]; rec.updatedAt=now();
+  if(s.versioned && !isNew){
+    const snap={ v:rec.version||'—', at:now(), data:JSON.parse(JSON.stringify(rec)) };
+    rec._versions=(rec._versions||[]); rec._versions.unshift(snap); rec._versions=rec._versions.slice(0,30);
+  }
+  await DB.save(s.store, rec);
+  await logActivity(isNew?'created':'updated', type, rec.id, rec[s.title]);
+  State.undoStack.push({type:'save', store:type, isNew, snapshot:isNew?null:JSON.parse(JSON.stringify(rec)), id:rec.id});
+  toast(`${s.singular} ${isNew?'created':'saved'}`, 'ok');
+}
+async function deleteRecord(type, id){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id); if(!rec)return;
+  State.undoStack.push({type:'delete', store:type, snapshot:JSON.parse(JSON.stringify(rec))});
+  await DB.remove(s.store,id);
+  await logActivity('deleted', type, id, rec[s.title]);
+  toast(`${s.singular} deleted`, 'info', async()=>{ await DB.save(s.store, rec); State.undoStack.pop(); rerender(); toast('Restored','ok'); });
+}
+async function duplicateRecord(type,id){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id); if(!rec)return;
+  const copy=JSON.parse(JSON.stringify(rec)); copy.id=uid(); copy.createdAt=copy.updatedAt=now(); copy._versions=[];
+  copy[s.title]=(copy[s.title]||'Untitled')+' (copy)';
+  await DB.save(s.store,copy); await logActivity('duplicated', type, copy.id, copy[s.title]);
+  toast(`${s.singular} duplicated`,'ok'); rerender();
+}
+async function archiveRecord(type,id){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id); if(!rec)return;
+  rec.status='Archived'; rec.updatedAt=now(); await DB.save(s.store,rec);
+  await logActivity('archived', type, id, rec[s.title]); toast('Archived','info'); rerender();
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function navigate(route, params={}){
+  State.route=route; State.params=params; State.selection.clear();
+  State.filters={q:'',status:'',extra:''}; State.sort={key:'updatedAt',dir:-1};
+  location.hash = '#/'+route + (params.id?('/'+params.id):'');
+  closeSidebar(); render(); $('#content').scrollTop=0;
+}
+function rerender(){ render(); renderSidebarCounts(); }
+window.addEventListener('hashchange', ()=>{
+  const parts=location.hash.replace(/^#\//,'').split('/');
+  const r=parts[0]||'dashboard';
+  if(r!==State.route || parts[1]!==State.params.id){ State.route=r; State.params=parts[1]?{id:parts[1]}:{}; render(); }
+});
+
+/* ============================================================
+   RENDER — dispatch
+   ============================================================ */
+function render(){
+  if(!State.ready) return;
+  const v=$('#view'); const r=State.route;
+  $$('#sb-nav .nav-item').forEach(n=>n.classList.toggle('active', n.dataset.route===r));
+  if(r==='dashboard') v.innerHTML=renderDashboard();
+  else if(r==='analytics') v.innerHTML=renderAnalytics();
+  else if(r==='settings') v.innerHTML=renderSettings();
+  else if(r==='skillgraph') v.innerHTML=renderSkillGraph();
+  else if(SCHEMA[r]){
+    if(State.params.id) v.innerHTML=renderDetail(r, State.params.id);
+    else v.innerHTML=renderList(r);
+  } else { v.innerHTML=renderDashboard(); }
+  bindViewEvents();
+  requestAnimationFrame(animateMeters);
+}
+function animateMeters(){
+  $$('.meter i,[data-grow]').forEach(el=>{ const w=el.dataset.w; if(w){ el.style.width='0%'; requestAnimationFrame(()=>{el.style.width=w;}); } });
+  $$('.chart-bars .bar').forEach(b=>{ const h=b.dataset.h; if(h){ b.style.height='0%'; requestAnimationFrame(()=>{b.style.height=h;}); } });
+  $$('[data-count]').forEach(el=>animateCount(el));
+}
+function animateCount(el){
+  const target=+el.dataset.count; if(isNaN(target))return; const dur=900; const start=performance.now();
+  function step(t){ const p=Math.min(1,(t-start)/dur); const e=1-Math.pow(1-p,3); el.textContent=Math.round(target*e).toLocaleString(); if(p<1)requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+
+/* ---------- helpers for relations/badges ---------- */
+function relLabel(store,id){ const rec=DB.one(store,id); if(!rec)return '—'; const s=Object.values(SCHEMA).find(x=>x.store===store); return rec[s?.title]||rec.name||rec.title||'—'; }
+function statusPill(v){
+  const map={Active:'ok',Production:'ok',Deployed:'ok',Draft:'muted',Proposed:'muted',Testing:'warn',Tested:'info',Staging:'warn',Deprecated:'err',Breaking:'err',Inactive:'muted',Archived:'muted','Rolled Back':'err',Major:'warn',Minor:'info',Patch:'muted'};
+  return `<span class="pill dot ${map[v]||'muted'}">${esc(v||'—')}</span>`;
+}
+function cellValue(type,f,rec){
+  const v=rec[f.k];
+  if(f.badge) return statusPill(v);
+  if(f.type==='relation') return esc(relLabel(f.store, v));
+  if(f.type==='secret') return `<span class="mono small">${esc(maskKey(v))}</span>`;
+  if(f.type==='date') return fmtDate(v);
+  if(f.type==='tags'||f.type==='multiselect'){ const arr=v||[]; return arr.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')+(arr.length>2?` <span class="muted small">+${arr.length-2}</span>`:''); }
+  if(f.type==='slider'){ return v?`<span class="mono">${esc(v)}</span>`:'—'; }
+  if(f.type==='bool') return v?svg('check'):'';
+  return esc(String(v??'—')).slice(0,60);
+}
+
+/* ============================================================
+   LIST VIEW (table + grid) — generic, schema-driven
+   ============================================================ */
+function getFiltered(type){
+  const s=SCHEMA[type]; let rows=[...DB.all(s.store)];
+  const q=State.filters.q.toLowerCase().trim();
+  if(q){ rows=rows.filter(r=> JSON.stringify(r).toLowerCase().includes(q)); }
+  if(State.filters.status){ rows=rows.filter(r=> r.status===State.filters.status); }
+  if(State.filters.extra && s.fields.find(f=>f.k==='category')){ rows=rows.filter(r=> r.category===State.filters.extra); }
+  const sk=State.sort.key, dir=State.sort.dir;
+  rows.sort((a,b)=>{ let x=a[sk],y=b[sk]; if(typeof x==='string')x=x.toLowerCase(); if(typeof y==='string')y=y.toLowerCase(); if(x==null)x=''; if(y==null)y=''; return x<y?-dir:x>y?dir:0; });
+  return rows;
+}
+function renderList(type){
+  const s=SCHEMA[type]; const rows=getFiltered(type); const all=DB.all(s.store);
+  const listFields=s.fields.filter(f=>f.list).slice(0,4);
+  const hasCat=s.fields.find(f=>f.k==='category'&&f.opts);
+  const catOpts=hasCat?hasCat.opts:null;
+  const sel=State.selection;
+
+  let bulk='';
+  if(sel.size){
+    bulk=`<div class="bulk-bar">
+      <b>${sel.size} selected</b>
+      <div class="topbar-spacer"></div>
+      <button class="btn sm" onclick="bulkAction('${type}','archive')">${svg('archive')} Archive</button>
+      <button class="btn sm" onclick="bulkAction('${type}','export')">${svg('export')} Export</button>
+      <button class="btn sm" onclick="bulkAction('${type}','delete')">${svg('trash')} Delete</button>
+      <button class="btn sm ghost" style="color:#fff" onclick="State.selection.clear();render()">Clear</button>
+    </div>`;
+  }
+
+  let body;
+  if(!all.length){
+    body=`<div class="card pad empty"><div class="ic">${svg(s.icon)}</div><h3>No ${s.label} yet</h3><p>Create your first ${s.singular.toLowerCase()} to get started.</p><button class="btn primary" style="margin:0 auto" onclick="openForm('${type}')">${svg('plus')} New ${s.singular}</button></div>`;
+  } else if(!rows.length){
+    body=`<div class="card pad empty"><div class="ic">${svg('search')}</div><h3>No matches</h3><p>Try adjusting your search or filters.</p></div>`;
+  } else if(State.view==='grid'){
+    body=`<div class="card-grid">`+rows.map(r=>entityCard(type,r)).join('')+`</div>`;
+  } else {
+    body=`<div class="card table-wrap"><table class="data">
+      <thead><tr>
+        <th style="width:38px"><span class="checkbox ${sel.size===rows.length?'on':''}" onclick="toggleAll('${type}')">${svg('check')}</span></th>
+        ${listFields.map(f=>`<th class="${State.sort.key===f.k?'sorted':''}" onclick="setSort('${f.k}')">${esc(f.label)}<span class="sort">↕</span></th>`).join('')}
+        <th class="${State.sort.key==='updatedAt'?'sorted':''}" onclick="setSort('updatedAt')">Updated<span class="sort">↕</span></th>
+        <th style="width:130px;text-align:right">Actions</th>
+      </tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr class="${sel.has(r.id)?'sel':''}" onclick="if(!event.target.closest('.no-row'))openDetail('${type}','${r.id}')">
+          <td class="no-row"><span class="checkbox ${sel.has(r.id)?'on':''}" onclick="toggleSel('${type}','${r.id}')">${svg('check')}</span></td>
+          ${listFields.map((f,i)=>`<td>${i===0?`<div class="cell-title">${esc(r[f.k]||'Untitled')}</div>`:cellValue(type,f,r)}</td>`).join('')}
+          <td class="cell-sub">${fmtRel(r.updatedAt)}</td>
+          <td class="no-row" style="text-align:right"><div class="row-actions" style="justify-content:flex-end">
+            ${s.favoritable?`<span class="mini-btn fav-star ${Favorites.has(s.store,r.id)?'on':''}" onclick="toggleFav('${s.store}','${r.id}')">${svg('star')}</span>`:''}
+            <button class="mini-btn" title="Edit" onclick="openForm('${type}','${r.id}')">${svg('edit')}</button>
+            <button class="mini-btn" title="Duplicate" onclick="duplicateRecord('${type}','${r.id}')">${svg('copy')}</button>
+            <button class="mini-btn danger" title="Delete" onclick="confirmDelete('${type}','${r.id}')">${svg('trash')}</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
+  }
+
+  return `<div class="view">
+    <div class="page-head">
+      <div class="ph-icon stat-card" style="display:none"></div>
+      <div class="ph-text"><h1>${esc(s.label)}</h1><p>${all.length} ${all.length===1?s.singular.toLowerCase():s.label.toLowerCase()} · ${rows.length} shown</p></div>
+      <div class="ph-actions">
+        <div class="seg"><button class="${State.view==='list'?'active':''}" onclick="setView('list')">${svg('list')}</button><button class="${State.view==='grid'?'active':''}" onclick="setView('grid')">${svg('grid')}</button></div>
+        <button class="btn" onclick="exportType('${type}')">${svg('export')} Export</button>
+        <button class="btn primary" onclick="openForm('${type}')">${svg('plus')} New ${s.singular}</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field-search">${svg('search')}<input class="input" id="list-search" placeholder="Search ${s.label.toLowerCase()}…" value="${esc(State.filters.q)}"></div>
+      ${s.fields.find(f=>f.k==='status')?`<select class="select" id="filter-status"><option value="">All Status</option>${STATUS_OPTS.map(o=>`<option ${State.filters.status===o?'selected':''}>${o}</option>`).join('')}</select>`:''}
+      ${catOpts?`<select class="select" id="filter-cat"><option value="">All Categories</option>${catOpts.map(o=>`<option ${State.filters.extra===o?'selected':''}>${o}</option>`).join('')}</select>`:''}
+    </div>
+    ${bulk}
+    ${body}
+  </div>`;
+}
+function entityCard(type,r){
+  const s=SCHEMA[type];
+  const desc = s.desc?(stripHtml(r[s.desc])||''):'';
+  const tags=(r.tags||[]).slice(0,3);
+  return `<div class="card card-sheen entity-card" onclick="if(!event.target.closest('.no-row'))openDetail('${type}','${r.id}')">
+    <div class="ec-head">
+      <div class="ec-icon" style="background:linear-gradient(135deg,${s.color},${s.color}99)">${svg(s.icon)}</div>
+      <div style="flex:1;min-width:0"><h4>${esc(r[s.title]||'Untitled')}</h4>${r.status?statusPill(r.status):''}</div>
+      ${s.favoritable?`<span class="no-row fav-star ${Favorites.has(s.store,r.id)?'on':''}" onclick="toggleFav('${s.store}','${r.id}')">${svg('star')}</span>`:''}
+    </div>
+    <div class="ec-desc">${esc(desc)||'<span class="muted">No description</span>'}</div>
+    <div class="ec-foot">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<span class="muted small" style="margin-left:auto">${fmtRel(r.updatedAt)}</span></div>
+  </div>`;
+}
+
+/* ---------- list interactions ---------- */
+function setView(v){ State.view=v; LS.set('defaultView',v); render(); }
+function setSort(k){ if(State.sort.key===k)State.sort.dir*=-1; else{State.sort.key=k;State.sort.dir=1;} render(); }
+function toggleSel(type,id){ State.selection.has(id)?State.selection.delete(id):State.selection.add(id); render(); }
+function toggleAll(type){ const rows=getFiltered(type); if(State.selection.size===rows.length)State.selection.clear(); else rows.forEach(r=>State.selection.add(r.id)); render(); }
+function toggleFav(store,id){ const on=Favorites.toggle(store,id); toast(on?'Added to favorites':'Removed from favorites', on?'ok':'info'); render(); }
+async function bulkAction(type,action){
+  const ids=[...State.selection]; const s=SCHEMA[type];
+  if(action==='delete'){ if(!await confirmDialog(`Delete ${ids.length} ${s.label}?`,'This cannot be undone (individually undoable).'))return; for(const id of ids)await DB.remove(s.store,id); toast(`${ids.length} deleted`,'info'); }
+  if(action==='archive'){ for(const id of ids){ const r=DB.one(s.store,id); if(r){r.status='Archived';r.updatedAt=now();await DB.save(s.store,r);} } toast(`${ids.length} archived`,'info'); }
+  if(action==='export'){ const data=ids.map(id=>DB.one(s.store,id)); downloadFile(`hermes_${type}_export.json`, JSON.stringify(data,null,2)); toast('Exported','ok'); }
+  State.selection.clear(); rerender();
+}
+function confirmDelete(type,id){ const s=SCHEMA[type]; const r=DB.one(s.store,id); confirmDialog(`Delete "${r?.[s.title]||'item'}"?`,'You can undo this right after.').then(ok=>{ if(ok){deleteRecord(type,id).then(rerender);} }); }
+function exportType(type){ const s=SCHEMA[type]; downloadFile(`hermes_${type}.json`, JSON.stringify(DB.all(s.store),null,2)); toast(`${s.label} exported`,'ok'); }
+
+function bindViewEvents(){
+  const srch=$('#list-search'); if(srch){ srch.oninput=debounce(e=>{ State.filters.q=e.target.value; render(); const ns=$('#list-search'); if(ns){ns.focus(); ns.setSelectionRange(ns.value.length,ns.value.length);} },200); }
+  const fs=$('#filter-status'); if(fs)fs.onchange=e=>{State.filters.status=e.target.value;render();};
+  const fc=$('#filter-cat'); if(fc)fc.onchange=e=>{State.filters.extra=e.target.value;render();};
+}
+
+/* ============================================================
+   DETAIL VIEW
+   ============================================================ */
+function fieldDisplay(type,f,rec){
+  const v=rec[f.k];
+  if(v==null||v===''||(Array.isArray(v)&&!v.length)) return '<span class="muted">—</span>';
+  if(f.type==='secret'){ return `<span class="mono" id="sec-${f.k}">${esc(maskKey(v))}</span> <button class="btn sm" onclick="toggleSecretDisplay('${f.k}','${esc(v).replace(/'/g,"&#39;")}')">${svg('eye')}</button> <button class="btn sm" onclick="copyText('${esc(v).replace(/'/g,"&#39;")}')">${svg('copy')}</button>`; }
+  if(f.type==='relation') return esc(relLabel(f.store,v));
+  if(f.type==='multirelation') return (v||[]).map(id=>`<span class="tag" style="cursor:pointer" onclick="openDetail('${f.store==='skills'?'skills':Object.keys(SCHEMA).find(k=>SCHEMA[k].store===f.store)}','${id}')">${esc(relLabel(f.store,id))}</span>`).join(' ');
+  if(f.type==='tags'||f.type==='multiselect') return (v||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ');
+  if(f.type==='rich') return `<div class="rte" style="border:none;background:none;padding:0;max-height:none">${v}</div>`;
+  if(f.type==='date') return fmtDate(v);
+  if(f.type==='currency') return '$'+esc(v);
+  if(f.type==='bool') return v?'Yes':'No';
+  if(f.badge) return statusPill(v);
+  return `<div class="v">${esc(String(v))}</div>`;
+}
+function renderDetail(type,id){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id);
+  if(!rec) return `<div class="card pad empty"><h3>Not found</h3><button class="btn" onclick="navigate('${type}')">Back to ${s.label}</button></div>`;
+  const related = relatedTo(type, rec);
+  return `<div class="view">
+    <div class="page-head">
+      <button class="icon-btn" onclick="navigate('${type}')" title="Back">${svg('chevron','')}<span style="transform:rotate(90deg);display:inline-block"></span></button>
+      <div class="ec-icon" style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,${s.color},${s.color}99);display:grid;place-items:center;color:#fff">${svg(s.icon)}</div>
+      <div class="ph-text"><h1>${esc(rec[s.title]||'Untitled')}</h1><p>${s.singular} · Updated ${fmtRel(rec.updatedAt)} · Created ${fmtDate(rec.createdAt)}</p></div>
+      <div class="ph-actions">
+        ${s.favoritable?`<button class="btn" onclick="toggleFav('${s.store}','${id}');render()">${svg('star')} ${Favorites.has(s.store,id)?'Favorited':'Favorite'}</button>`:''}
+        ${s.versioned?`<button class="btn" onclick="showVersions('${type}','${id}')">${svg('history')} History</button>`:''}
+        <button class="btn" onclick="duplicateRecord('${type}','${id}')">${svg('copy')} Duplicate</button>
+        <button class="btn primary" onclick="openForm('${type}','${id}')">${svg('edit')} Edit</button>
+        <button class="icon-btn" onclick="detailMenu('${type}','${id}')">⋯</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card pad">
+        <h3 class="section-title">${svg('info')} Details</h3>
+        <div class="detail-grid">
+          ${s.fields.filter(f=>!['rich'].includes(f.type)).map(f=>`<div class="dv-field"><div class="k">${esc(f.label)}</div><div class="v">${fieldDisplay(type,f,rec)}</div></div>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${s.fields.filter(f=>f.type==='rich').map(f=>`<div class="card pad"><h3 class="section-title">${svg('note')} ${esc(f.label)}</h3>${fieldDisplay(type,f,rec)}</div>`).join('')||''}
+        ${related?`<div class="card pad"><h3 class="section-title">${svg('link')} Related</h3>${related}</div>`:''}
+        ${type==='skills'?renderSkillExtras(rec):''}
+      </div>
+    </div>
+  </div>`;
+}
+function relatedTo(type,rec){
+  let out='';
+  // skill -> updates + usage
+  if(type==='skills'){
+    const ups=DB.all('skillupdates').filter(u=>u.skill===rec.id);
+    const us=DB.all('skillusage').filter(u=>u.skill===rec.id);
+    if(ups.length) out+=`<div class="small muted mb">Updates (${ups.length})</div>`+ups.slice(0,4).map(u=>`<div class="feed-item"><div class="feed-dot">${svg('update')}</div><div class="feed-body"><div class="ft"><b>${esc(u.summary)}</b></div><div class="fm">${esc(u.version||'')} · ${fmtRel(u.at||u.updatedAt)}</div></div></div>`).join('');
+    if(us.length) out+=`<div class="small muted mb mt">Usage Docs (${us.length})</div>`+us.slice(0,3).map(u=>`<div class="feed-item"><div class="feed-dot">${svg('usage')}</div><div class="feed-body"><div class="ft">${esc(u.useCase)}</div></div></div>`).join('');
+  }
+  if(type==='teams'){
+    const ta=DB.all('teamagents').filter(a=>a.team===rec.id);
+    if(ta.length) out+=`<div class="small muted mb">Team Agents (${ta.length})</div>`+ta.map(a=>`<div class="feed-item" style="cursor:pointer" onclick="openDetail('teamagents','${a.id}')"><div class="feed-dot">${svg('teamagent')}</div><div class="feed-body"><div class="ft"><b>${esc(a.name)}</b></div><div class="fm">${esc(relLabel('models',a.model))}</div></div></div>`).join('');
+  }
+  return out||'';
+}
+function renderSkillExtras(rec){
+  return `<div class="card pad">
+    <h3 class="section-title">${svg('analytics')} Metrics</h3>
+    <div class="kv-grid">
+      <div class="kv"><div class="kk">Success Rate</div><div class="kvv">${rec.successRate||0}%</div></div>
+      <div class="kv"><div class="kk">Usage Count</div><div class="kvv">${rec.usageCount||0}</div></div>
+      <div class="kv"><div class="kk">Complexity</div><div class="kvv" style="font-size:15px">${esc(rec.complexity||'—')}</div></div>
+      <div class="kv"><div class="kk">Version</div><div class="kvv" style="font-size:15px">${esc(rec.version||'1.0.0')}</div></div>
+    </div>
+  </div>`;
+}
+function toggleSecretDisplay(k, val){ const el=$('#sec-'+k); if(!el)return; if(el.dataset.shown){ el.textContent=maskKey(val); el.dataset.shown=''; } else { el.textContent=val; el.dataset.shown='1'; } }
+function detailMenu(type,id){
+  contextMenu([
+    {label:'Archive', icon:'archive', fn:()=>{archiveRecord(type,id);}},
+    {label:'Duplicate', icon:'copy', fn:()=>duplicateRecord(type,id)},
+    {label:'Export JSON', icon:'export', fn:()=>{downloadFile(`hermes_${type}_${id}.json`,JSON.stringify(DB.one(SCHEMA[type].store,id),null,2));toast('Exported','ok');}},
+    {label:'Delete', icon:'trash', danger:true, fn:()=>confirmDelete(type,id)},
+  ]);
+}
+async function showVersions(type,id){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id); const vs=rec._versions||[];
+  openModal(`${s.singular} History`, `
+    ${!vs.length?'<div class="empty"><p>No version history yet. History is captured on each save.</p></div>':
+    `<div class="tabs"><div class="tab active">Timeline</div></div>
+    ${vs.map((v,i)=>`<div class="feed-item"><div class="feed-dot">${svg('history')}</div><div class="feed-body"><div class="ft"><b>v${esc(v.v)}</b> snapshot</div><div class="fm">${fmtRel(v.at)}</div></div><button class="btn sm" onclick="rollbackVersion('${type}','${id}',${i})">${svg('refresh')} Restore</button></div>`).join('')}`}
+  `, null, 'center');
+}
+async function rollbackVersion(type,id,i){
+  const s=SCHEMA[type]; const rec=DB.one(s.store,id); const snap=rec._versions[i];
+  if(!snap)return; const restored={...snap.data, id, _versions:rec._versions, updatedAt:now()};
+  await DB.save(s.store,restored); await logActivity('rolled back',type,id,restored[s.title]);
+  closeModal(); toast('Version restored','ok'); render();
+}
+
+/* ============================================================
+   FORM (drawer) — schema-driven field rendering
+   ============================================================ */
+function fieldInput(type,f,rec){
+  const v=rec[f.k]; const id=`fld_${f.k}`;
+  const req=f.req?'<span class="req">*</span>':'';
+  const label=`<label>${esc(f.label)} ${req}</label>`;
+  let input='';
+  switch(f.type){
+    case 'textarea': input=`<textarea class="input" id="${id}" rows="3">${esc(v||'')}</textarea>`; break;
+    case 'rich': input=richEditor(id, v||''); break;
+    case 'number': input=`<input class="input" id="${id}" type="number" value="${esc(v??'')}">`; break;
+    case 'currency': input=`<input class="input" id="${id}" type="number" step="0.01" value="${esc(v??'')}" placeholder="0.00">`; break;
+    case 'date': input=`<input class="input" id="${id}" type="date" value="${v?new Date(v).toISOString().slice(0,10):''}">`; break;
+    case 'bool': input=`<span class="switch ${v?'on':''}" id="${id}" data-val="${v?'1':''}" onclick="this.classList.toggle('on');this.dataset.val=this.classList.contains('on')?'1':''"></span>`; break;
+    case 'slider': { const mn=f.min??0,mx=f.max??100,st=f.step||1; input=`<div class="flex ac gap"><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v||mn}" style="flex:1" oninput="$('#${id}_o').textContent=this.value"><b id="${id}_o" class="mono" style="width:44px;text-align:right">${v||mn}</b></div>`; break; }
+    case 'select': input=`<select class="select" id="${id}" style="width:100%"><option value="">—</option>${(f.opts||[]).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`; break;
+    case 'multiselect': input=multiChips(id, f.opts||[], v||[]); break;
+    case 'tags': input=`<input class="input" id="${id}" value="${esc((v||[]).join(', '))}" placeholder="comma, separated, tags">`; break;
+    case 'secret': input=`<div class="field-secret"><input class="input" id="${id}" type="password" value="${esc(v||'')}" placeholder="Paste secret…"><div class="secret-actions"><button type="button" class="mini-btn" onclick="const i=$('#${id}');i.type=i.type==='password'?'text':'password'">${svg('eye')}</button></div></div>`; break;
+    case 'relation': { const opts=DB.all(f.store); const ts=Object.values(SCHEMA).find(x=>x.store===f.store); input=`<select class="select" id="${id}" style="width:100%"><option value="">—</option>${opts.map(o=>`<option value="${o.id}" ${v===o.id?'selected':''}>${esc(o[ts.title]||'Untitled')}</option>`).join('')}</select>`; break; }
+    case 'multirelation': { const opts=DB.all(f.store); const ts=Object.values(SCHEMA).find(x=>x.store===f.store); input=multiChips(id, opts.map(o=>({val:o.id,label:o[ts.title]||'Untitled'})), v||[], true); break; }
+    default: input=`<input class="input" id="${id}" value="${esc(v||'')}" ${f.mono?'style="font-family:var(--mono)"':''}>`;
+  }
+  return `<div class="form-row" data-k="${f.k}" data-t="${f.type}">${label}${input}${f.hint?`<div class="hint">${esc(f.hint)}</div>`:''}</div>`;
+}
+function richEditor(id, val){
+  return `<div class="rte-wrap" id="${id}_wrap">
+    <div class="rte-toolbar">
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','bold')"><b>B</b></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','italic')"><i>I</i></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','underline')"><u>U</u></button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','formatBlock','h2')">H</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','insertUnorderedList')">•</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','insertOrderedList')">1.</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','formatBlock','blockquote')">❝</button>
+      <button type="button" onmousedown="event.preventDefault()" onclick="rteCmd('${id}','formatBlock','pre')">&lt;/&gt;</button>
+    </div>
+    <div class="rte" id="${id}" contenteditable="true">${val||''}</div>
+  </div>`;
+}
+function rteCmd(id,cmd,arg){ const el=$('#'+id); el.focus(); document.execCommand(cmd,false,arg); }
+function multiChips(id, opts, selected, isRel){
+  const norm = opts.map(o=> typeof o==='string'?{val:o,label:o}:o);
+  return `<div class="multi-chips" id="${id}" data-sel='${JSON.stringify(selected)}'>
+    <div class="chip-tags" id="${id}_chips">${norm.map(o=>`<span class="tag" data-v="${esc(o.val)}" style="cursor:pointer;${selected.includes(o.val)?'':'opacity:.4;background:var(--hover);color:var(--txt2)'}" onclick="toggleChip('${id}','${esc(o.val)}',this)">${esc(o.label)}</span>`).join('')||'<span class="muted small">No options — create some first</span>'}</div>
+  </div>`;
+}
+function toggleChip(id,val,el){
+  const wrap=$('#'+id); let sel=JSON.parse(wrap.dataset.sel||'[]');
+  if(sel.includes(val)){ sel=sel.filter(x=>x!==val); el.style.opacity='.4'; el.style.background='var(--hover)'; el.style.color='var(--txt2)'; }
+  else{ sel.push(val); el.style.opacity='1'; el.style.background=''; el.style.color=''; }
+  wrap.dataset.sel=JSON.stringify(sel);
+}
+function readForm(type){
+  const s=SCHEMA[type]; const out={};
+  s.fields.forEach(f=>{
+    const el=$('#fld_'+f.k); if(!el && f.type!=='multiselect' && f.type!=='multirelation' && f.type!=='rich' && f.type!=='bool')return;
+    if(f.type==='rich'){ out[f.k]=$('#fld_'+f.k)?.innerHTML||''; }
+    else if(f.type==='tags'){ out[f.k]=el.value.split(',').map(s=>s.trim()).filter(Boolean); }
+    else if(f.type==='multiselect'||f.type==='multirelation'){ out[f.k]=JSON.parse($('#fld_'+f.k)?.dataset.sel||'[]'); }
+    else if(f.type==='bool'){ out[f.k]=!!$('#fld_'+f.k)?.dataset.val; }
+    else if(f.type==='number'||f.type==='currency'||f.type==='slider'){ out[f.k]=el.value===''?'':(+el.value); }
+    else if(f.type==='date'){ out[f.k]=el.value?new Date(el.value).getTime():''; }
+    else { out[f.k]=el.value; }
+  });
+  return out;
+}
+let _formCtx=null;
+function openForm(type, id){
+  const s=SCHEMA[type]; const isNew=!id;
+  const rec=isNew?blankRecord(type):JSON.parse(JSON.stringify(DB.one(s.store,id)));
+  _formCtx={type,id,isNew,rec};
+  const groups = [];
+  // simple grouping: first field + identity, then rest
+  openDrawer(`${isNew?'New':'Edit'} ${s.singular}`, `
+    <div class="form-grid">${s.fields.map(f=>fieldInput(type,f,rec)).join('')}</div>
+  `, [
+    {label:'Cancel', cls:'ghost', fn:closeModal},
+    {label:isNew?'Create':'Save changes', cls:'primary', icon:'check', fn:submitForm},
+  ]);
+}
+async function submitForm(){
+  const {type,id,isNew,rec}=_formCtx; const s=SCHEMA[type];
+  const data=readForm(type);
+  const titleField=s.fields.find(f=>f.k===s.title);
+  if(titleField && !String(data[s.title]||'').trim()){ toast(`${titleField.label} is required`,'err'); const el=$('#fld_'+s.title); el?.focus(); return; }
+  // required checks
+  for(const f of s.fields){ if(f.req){ const val=data[f.k]; if(val==null||val===''||(Array.isArray(val)&&!val.length)){ toast(`${f.label} is required`,'err'); $('#fld_'+f.k)?.focus(); return; } } }
+  const merged={...rec, ...data};
+  await saveRecord(type, merged, isNew);
+  closeModal(); rerender();
+  if(State.params.id) openDetail(type, merged.id);
+}
+
+function openDetail(type,id){ navigate(type,{id}); }
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+const DASH_STATS=[
+  {type:'apikeys', label:'API Keys', icon:'key', color:'#7c5cff'},
+  {type:'models', label:'Models', icon:'model', color:'#ff6ad5'},
+  {type:'skills', label:'Skills', icon:'skill', color:'#7c5cff'},
+  {type:'agents', label:'Agents', icon:'agent', color:'#27c093'},
+  {type:'teams', label:'Teams', icon:'team', color:'#ffb020'},
+  {type:'prompts', label:'Prompts', icon:'prompt', color:'#ff6ad5'},
+  {type:'knowledge', label:'Documents', icon:'knowledge', color:'#00d4ff'},
+];
+function renderDashboard(){
+  const acts=recentActivity(8);
+  const recentSkills=[...DB.all('skills')].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,4);
+  const recentAgents=[...DB.all('agents')].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,4);
+  const recentKeys=[...DB.all('apikeys')].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,4);
+  const favs=Favorites.all().map(f=>{ const ts=Object.values(SCHEMA).find(x=>x.store===f.store); const rec=DB.one(f.store,f.id); return rec?{...f,rec,s:ts,tkey:Object.keys(SCHEMA).find(k=>SCHEMA[k].store===f.store)}:null; }).filter(Boolean);
+  const pins=Favorites.pins().map(p=>{ const [store,id]=p.split(':'); const rec=DB.one(store,id); const ts=Object.values(SCHEMA).find(x=>x.store===store); return rec?{rec,s:ts,tkey:Object.keys(SCHEMA).find(k=>SCHEMA[k].store===store)}:null; }).filter(Boolean);
+  const expiring=DB.all('apikeys').filter(k=>k.expires && k.expires-now()<1209600000 && k.expires>now());
+
+  return `<div class="view">
+    <div class="page-head"><div class="ph-text"><h1>Welcome to Hermes</h1><p>Your AI operations command center · ${DB.totalRecords()} total records · ${DB.mode==='indexeddb'?'IndexedDB':'LocalStorage'} storage</p></div>
+      <div class="ph-actions"><button class="btn" onclick="openCmdk()">${svg('search')} Quick search <kbd style="margin-left:4px;font-family:var(--mono);font-size:10px">⌘K</kbd></button></div>
+    </div>
+
+    <div class="stat-grid">
+      ${DASH_STATS.map(s=>`<div class="card card-sheen stat-card" onclick="navigate('${s.type}')">
+        <div class="sc-top"><div class="sc-icon" style="background:linear-gradient(135deg,${s.color},${s.color}aa)">${svg(s.icon)}</div><span class="sc-trend trend-up">${svg('bolt')} live</span></div>
+        <div class="sc-val" data-count="${DB.count(s.type)}">0</div>
+        <div class="sc-label">${s.label}</div>
+      </div>`).join('')}
+    </div>
+
+    ${expiring.length?`<div class="card pad mb" style="border-color:rgba(255,176,32,.4)"><div class="flex ac gap"><span class="pill warn">${svg('warn')} Attention</span><span>${expiring.length} API key(s) expiring within 14 days.</span><button class="btn sm" style="margin-left:auto" onclick="navigate('apikeys')">Review</button></div></div>`:''}
+
+    <div class="grid-3 mb">
+      <div class="card pad">
+        <h3 class="section-title">${svg('rocket')} Quick Actions</h3>
+        <div class="quick-actions">
+          <div class="qa" onclick="openForm('skills')"><div class="qa-ic">${svg('skill')}</div><b>New Skill</b><span>Add to library</span></div>
+          <div class="qa" onclick="openForm('agents')"><div class="qa-ic">${svg('agent')}</div><b>New Agent</b><span>Build an agent</span></div>
+          <div class="qa" onclick="openForm('apikeys')"><div class="qa-ic">${svg('key')}</div><b>Add API Key</b><span>Store securely</span></div>
+          <div class="qa" onclick="openForm('prompts')"><div class="qa-ic">${svg('prompt')}</div><b>New Prompt</b><span>Save a prompt</span></div>
+          <div class="qa" onclick="openForm('notes')"><div class="qa-ic">${svg('note')}</div><b>Quick Note</b><span>Jot it down</span></div>
+          <div class="qa" onclick="navigate('analytics')"><div class="qa-ic">${svg('analytics')}</div><b>Analytics</b><span>View insights</span></div>
+        </div>
+      </div>
+      <div class="card pad" style="grid-column:span 2">
+        <h3 class="section-title">${svg('history')} Recent Activity <span class="more" onclick="navigate('analytics')">View all</span></h3>
+        ${acts.length?acts.map(a=>{ const ts=Object.values(SCHEMA).find(x=>x.store===a.store); const tk=Object.keys(SCHEMA).find(k=>SCHEMA[k].store===a.store); return `<div class="feed-item" ${tk&&a.recId?`style="cursor:pointer" onclick="DB.one('${a.store}','${a.recId}')&&openDetail('${tk}','${a.recId}')"`:''}><div class="feed-dot" style="color:${ts?.color||'var(--txt2)'}">${svg(actionIcon(a.action))}</div><div class="feed-body"><div class="ft"><b>${esc(a.label||'Item')}</b> ${esc(a.action)} in <b>${esc(ts?.label||a.store)}</b></div><div class="fm">${fmtRel(a.at)}</div></div></div>`; }).join(''):'<div class="empty" style="padding:30px"><p>No activity yet. Start creating!</p></div>'}
+      </div>
+    </div>
+
+    ${pins.length?`<div class="card pad mb"><h3 class="section-title">${svg('pin')} Pinned</h3><div class="card-grid">${pins.map(p=>entityCard(p.tkey,p.rec)).join('')}</div></div>`:''}
+
+    <div class="grid-3">
+      ${recentColumn('Recently Updated Skills','skills',recentSkills)}
+      ${recentColumn('Recent Agents','agents',recentAgents)}
+      ${recentColumn('Recent API Keys','apikeys',recentKeys)}
+    </div>
+
+    ${favs.length?`<div class="card pad mt"><h3 class="section-title">${svg('star')} Favorites</h3><div class="card-grid">${favs.map(f=>entityCard(f.tkey,f.rec)).join('')}</div></div>`:''}
+  </div>`;
+}
+function recentColumn(title,type,rows){
+  const s=SCHEMA[type];
+  return `<div class="card pad"><h3 class="section-title">${svg(s.icon)} ${title} <span class="more" onclick="navigate('${type}')">All</span></h3>
+    ${rows.length?rows.map(r=>`<div class="feed-item" style="cursor:pointer" onclick="openDetail('${type}','${r.id}')"><div class="feed-dot" style="color:${s.color}">${svg(s.icon)}</div><div class="feed-body"><div class="ft"><b>${esc(r[s.title]||'Untitled')}</b></div><div class="fm">${esc(r.status||'')} · ${fmtRel(r.updatedAt)}</div></div></div>`).join(''):'<div class="muted small" style="padding:16px 0">Nothing yet.</div>'}
+  </div>`;
+}
+function actionIcon(a){ return a==='created'?'plus':a==='deleted'?'trash':a==='archived'?'archive':a==='duplicated'?'copy':a.includes('roll')?'history':'edit'; }
+
+/* ============================================================
+   ANALYTICS
+   ============================================================ */
+function renderAnalytics(){
+  const skills=DB.all('skills');
+  const topSkills=[...skills].sort((a,b)=>(b.usageCount||0)-(a.usageCount||0)).slice(0,6);
+  const maxUse=Math.max(1,...topSkills.map(s=>s.usageCount||0));
+  const agents=DB.all('agents'); const teams=DB.all('teams');
+  // models by usage in agents
+  const modelUse={}; agents.concat(DB.all('teamagents')).forEach(a=>{ if(a.model){ modelUse[a.model]=(modelUse[a.model]||0)+1; } });
+  const topModels=Object.entries(modelUse).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxModel=Math.max(1,...topModels.map(m=>m[1]));
+  // activity over last 7 days
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-(6-i)); d.setHours(0,0,0,0); return d.getTime(); });
+  const counts=days.map(d=> DB.all('activity').filter(a=>a.at>=d && a.at<d+86400000).length);
+  const maxC=Math.max(1,...counts);
+  const avgSuccess = skills.length? Math.round(skills.reduce((n,s)=>n+(+s.successRate||0),0)/skills.length):0;
+  // team activity
+  const teamAgentCounts=teams.map(t=>({t, n:DB.all('teamagents').filter(a=>a.team===t.id).length})).sort((a,b)=>b.n-a.n).slice(0,6);
+  const maxTA=Math.max(1,...teamAgentCounts.map(x=>x.n));
+
+  return `<div class="view">
+    <div class="page-head"><div class="ph-text"><h1>Analytics</h1><p>Insights from your local workspace data</p></div>
+      <div class="ph-actions"><button class="btn" onclick="exportAll()">${svg('export')} Export Report</button></div></div>
+
+    <div class="kv-grid mb">
+      <div class="card kv"><div class="kk">Total Records</div><div class="kvv" data-count="${DB.totalRecords()}">0</div></div>
+      <div class="card kv"><div class="kk">Avg Skill Success</div><div class="kvv">${avgSuccess}%</div></div>
+      <div class="card kv"><div class="kk">Active Agents</div><div class="kvv" data-count="${agents.filter(a=>a.status==='Active').length}">0</div></div>
+      <div class="card kv"><div class="kk">Total Skill Uses</div><div class="kvv" data-count="${skills.reduce((n,s)=>n+(+s.usageCount||0),0)}">0</div></div>
+    </div>
+
+    <div class="grid-2 mb">
+      <div class="card pad">
+        <h3 class="section-title">${svg('analytics')} Activity — Last 7 Days</h3>
+        <div class="chart-bars">${counts.map((c,i)=>`<div class="bar" data-h="${Math.round(c/maxC*100)}%" style="height:0"><span class="bv">${c}</span><span class="bl">${new Date(days[i]).toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('')}</div>
+      </div>
+      <div class="card pad">
+        <h3 class="section-title">${svg('skill')} Most Used Skills</h3>
+        ${topSkills.length?topSkills.map(s=>`<div class="hbar"><div class="hl">${esc(s.name)}</div><div class="ht"><i data-grow data-w="${Math.round((s.usageCount||0)/maxUse*100)}%" style="width:0"></i></div><div class="hv">${s.usageCount||0}</div></div>`).join(''):'<p class="muted small">No usage data yet.</p>'}
+      </div>
+    </div>
+
+    <div class="grid-2 mb">
+      <div class="card pad">
+        <h3 class="section-title">${svg('model')} Models in Use</h3>
+        ${topModels.length?topModels.map(([id,n])=>`<div class="hbar"><div class="hl">${esc(relLabel('models',id))}</div><div class="ht"><i data-grow data-w="${Math.round(n/maxModel*100)}%" style="width:0"></i></div><div class="hv">${n}</div></div>`).join(''):'<p class="muted small">Assign models to agents to see usage.</p>'}
+      </div>
+      <div class="card pad">
+        <h3 class="section-title">${svg('team')} Team Activity (agents per team)</h3>
+        ${teamAgentCounts.length?teamAgentCounts.map(x=>`<div class="hbar"><div class="hl">${esc(x.t.name)}</div><div class="ht"><i data-grow data-w="${Math.round(x.n/maxTA*100)}%" style="width:0"></i></div><div class="hv">${x.n}</div></div>`).join(''):'<p class="muted small">No teams yet.</p>'}
+      </div>
+    </div>
+
+    <div class="card pad">
+      <h3 class="section-title">${svg('grid')} Records by Type</h3>
+      <div class="kv-grid">${Object.keys(SCHEMA).map(t=>`<div class="kv" style="cursor:pointer" onclick="navigate('${t}')"><div class="kk">${esc(SCHEMA[t].label)}</div><div class="kvv">${DB.count(t)}</div></div>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   SKILL GRAPH
+   ============================================================ */
+function renderSkillGraph(){
+  const skills=DB.all('skills');
+  if(!skills.length) return `<div class="view"><div class="page-head"><div class="ph-text"><h1>Skill Graph</h1><p>Visualize skill relationships</p></div></div><div class="card pad empty"><div class="ic">${svg('graph')}</div><h3>No skills yet</h3><p>Add skills and link them to agents/teams to see the graph.</p><button class="btn primary" style="margin:0 auto" onclick="openForm('skills')">${svg('plus')} New Skill</button></div></div>`;
+  const W=800,H=480,cx=W/2,cy=H/2,R=Math.min(W,H)/2-70;
+  const nodes=skills.slice(0,16).map((s,i,arr)=>{ const ang=(i/arr.length)*Math.PI*2-Math.PI/2; return {s, x:cx+Math.cos(ang)*R, y:cy+Math.sin(ang)*R}; });
+  const edges=[]; nodes.forEach((n,i)=>{ (n.s.dependencies||[]).forEach(()=>{}); const rel=(n.s.relatedAgents||[]).length+(n.s.relatedTeams||[]).length; n._w=rel; });
+  // connect skills sharing an agent/team
+  for(let i=0;i<nodes.length;i++){ for(let j=i+1;j<nodes.length;j++){ const a=nodes[i].s, b=nodes[j].s; const shared=(a.relatedAgents||[]).some(x=>(b.relatedAgents||[]).includes(x))||(a.relatedTeams||[]).some(x=>(b.relatedTeams||[]).includes(x)); if(shared) edges.push([nodes[i],nodes[j]]); } }
+  return `<div class="view">
+    <div class="page-head"><div class="ph-text"><h1>Skill Graph</h1><p>${skills.length} skills · relationships via shared agents & teams</p></div>
+      <div class="ph-actions"><button class="btn" onclick="navigate('skills')">${svg('list')} List View</button></div></div>
+    <div class="card pad" style="overflow:auto">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;min-width:560px">
+        <defs><radialGradient id="node"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#5a3fd6"/></radialGradient></defs>
+        <circle cx="${cx}" cy="${cy}" r="34" fill="url(#node)" opacity=".25"/>
+        <text x="${cx}" y="${cy+4}" text-anchor="middle" fill="var(--txt)" font-size="13" font-weight="700">Hermes</text>
+        ${nodes.map(n=>`<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="var(--border)" stroke-width="1"/>`).join('')}
+        ${edges.map(([a,b])=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#00d4ff" stroke-width="1.5" opacity=".4"/>`).join('')}
+        ${nodes.map(n=>`<g style="cursor:pointer" onclick="openDetail('skills','${n.s.id}')">
+          <circle cx="${n.x}" cy="${n.y}" r="${14+Math.min(10,(n.s.usageCount||0)/5)}" fill="url(#node)" stroke="#fff" stroke-opacity=".15"/>
+          <text x="${n.x}" y="${n.y-22}" text-anchor="middle" fill="var(--txt)" font-size="11" font-weight="600">${esc((n.s.name||'').slice(0,16))}</text>
+        </g>`).join('')}
+      </svg>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+let _setTab = 'general';
+function renderSettings(){
+  return `<div class="view">
+    <div class="page-head"><div class="ph-text"><h1>Settings</h1><p>Configure Hermes · storage, appearance, backup & advanced</p></div></div>
+    <div class="tabs" id="set-tabs">
+      ${['general','appearance','storage','backup','advanced'].map(t=>`<div class="tab ${_setTab===t?'active':''}" onclick="_setTab='${t}';render()">${t[0].toUpperCase()+t.slice(1)}</div>`).join('')}
+    </div>
+    <div id="set-panel">${settingsPanel(_setTab)}</div>
+  </div>`;
+}
+function settingsPanel(tab){
+  if(tab==='general') return `
+    <div class="card pad">
+      <h3 class="section-title">${svg('settings')} General</h3>
+      <div class="set-row"><div class="sr-text"><b>Workspace Name</b><span>Displayed across the app</span></div><input class="input" style="width:220px" value="${esc(LS.get('wsName','Hermes Workspace'))}" onchange="LS.set('wsName',this.value);toast('Saved','ok')"></div>
+      <div class="set-row"><div class="sr-text"><b>Default List View</b><span>How records appear by default</span></div>
+        <div class="seg"><button class="${State.view==='list'?'active':''}" onclick="setView('list');render()">List</button><button class="${State.view==='grid'?'active':''}" onclick="setView('grid');render()">Grid</button></div></div>
+      <div class="set-row"><div class="sr-text"><b>Autosave</b><span>Persist changes immediately to local storage</span></div><span class="switch ${LS.get('autosave',true)?'on':''}" onclick="LS.set('autosave',!LS.get('autosave',true));this.classList.toggle('on');toast('Updated','ok')"></span></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Confirm before delete</b><span>Show a confirmation dialog</span></div><span class="switch ${LS.get('confirmDelete',true)?'on':''}" onclick="LS.set('confirmDelete',!LS.get('confirmDelete',true));this.classList.toggle('on');toast('Updated','ok')"></span></div>
+    </div>`;
+  if(tab==='appearance') return `
+    <div class="card pad">
+      <h3 class="section-title">${svg('sun')} Appearance</h3>
+      <div class="set-row"><div class="sr-text"><b>Theme</b><span>Choose light, dark, or follow your system</span></div>
+        <div class="seg">
+          <button class="${currentTheme()==='light'?'active':''}" onclick="setTheme('light')">${svg('sun')} Light</button>
+          <button class="${currentTheme()==='dark'?'active':''}" onclick="setTheme('dark')">${svg('moon')} Dark</button>
+          <button class="${currentTheme()==='system'?'active':''}" onclick="setTheme('system')">${svg('monitor')} System</button>
+        </div></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Reduce motion</b><span>Minimize animations (also respects OS setting)</span></div><span class="switch ${LS.get('reduceMotion',false)?'on':''}" onclick="LS.set('reduceMotion',!LS.get('reduceMotion',false));applyMotion();this.classList.toggle('on')"></span></div>
+    </div>`;
+  if(tab==='storage') { return storagePanel(); }
+  if(tab==='backup') return `
+    <div class="card pad mb">
+      <h3 class="section-title">${svg('download')} Export</h3>
+      <div class="set-row"><div class="sr-text"><b>Export Entire Workspace</b><span>Full JSON backup of all data + settings</span></div><button class="btn primary" onclick="exportAll()">${svg('export')} Export Workspace</button></div>
+      <div class="set-row"><div class="sr-text"><b>Export as CSV</b><span>Download a CSV per record type (zipped into one file as JSON-CSV bundle)</span></div><button class="btn" onclick="exportCSV()">${svg('export')} Export CSV</button></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Export Settings Only</b><span>Preferences and configuration</span></div><button class="btn" onclick="exportSettings()">${svg('export')} Export Settings</button></div>
+    </div>
+    <div class="card pad mb">
+      <h3 class="section-title">${svg('upload')} Import / Restore</h3>
+      <div class="set-row"><div class="sr-text"><b>Import Workspace</b><span>Restore from a Hermes JSON backup (merges or replaces)</span></div><button class="btn" onclick="importWorkspace()">${svg('import')} Import JSON</button></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Validate Data</b><span>Check integrity of stored records</span></div><button class="btn" onclick="validateData()">${svg('shield')} Run Validation</button></div>
+    </div>
+    <div class="card pad mb">
+      <h3 class="section-title">${svg('history')} Backup History</h3>
+      ${backupHistoryHtml()}
+    </div>
+    <div class="card pad" style="border-color:rgba(255,92,124,.3)">
+      <h3 class="section-title" style="color:var(--err)">${svg('warn')} Danger Zone</h3>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Reset Application</b><span>Permanently delete ALL data. A backup is downloaded first.</span></div><button class="btn danger" onclick="resetApp()">${svg('trash')} Reset Everything</button></div>
+    </div>`;
+  if(tab==='advanced') return advancedPanel();
+  return '';
+}
+async function storagePanel(){ return ''; } // replaced below (sync version)
+function storagePanelSync(est){
+  const usage=est?.usage||0, quota=est?.quota||0; const pct=quota?Math.min(100,Math.round(usage/quota*100)):0;
+  return `
+    <div class="card pad mb">
+      <h3 class="section-title">${svg('database')} Storage Status</h3>
+      <div class="kv-grid mb">
+        <div class="kv"><div class="kk">Active Mode</div><div class="kvv" style="font-size:16px">${DB.mode==='indexeddb'?'IndexedDB':'LocalStorage'}</div></div>
+        <div class="kv"><div class="kk">Total Records</div><div class="kvv">${DB.totalRecords()}</div></div>
+        <div class="kv"><div class="kk">Browser Usage</div><div class="kvv" style="font-size:16px">${bytes(usage)}</div></div>
+        <div class="kv"><div class="kk">Quota</div><div class="kvv" style="font-size:16px">${quota?bytes(quota):'—'}</div></div>
+      </div>
+      <div class="small muted mb">Capacity used (${pct}%)</div>
+      <div class="meter ${pct>80?'warn':''}"><i data-grow data-w="${pct}%" style="width:0"></i></div>
+      <div class="set-row mt"><div class="sr-text"><b>IndexedDB</b><span>Primary structured storage</span></div><span class="pill ${DB.mode==='indexeddb'?'ok':'muted'} dot">${'indexedDB' in window?(DB.mode==='indexeddb'?'Active':'Available'):'Unavailable'}</span></div>
+      <div class="set-row"><div class="sr-text"><b>LocalStorage</b><span>Settings, favorites & fallback</span></div><span class="pill ok dot">Active</span></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Data Health</b><span>All stores readable</span></div><span class="pill ok dot">Healthy</span></div>
+    </div>
+    <div class="card pad mb">
+      <h3 class="section-title">${svg('cloud')} Storage Provider</h3>
+      <p class="small muted mb">Hermes uses a <b>StorageService</b> abstraction. The UI never talks to storage directly, so future providers can be added without UI changes.</p>
+      <div class="set-row"><div class="sr-text"><b>Local (IndexedDB)</b><span>Current — offline-first, no backend</span></div><span class="pill ok dot">Connected</span></div>
+      <div class="set-row"><div class="sr-text"><b>Supabase</b><span>Postgres + Auth + Realtime</span></div><span class="pill muted dot">Coming soon</span></div>
+      <div class="set-row"><div class="sr-text"><b>PostgreSQL (REST)</b><span>Self-hosted REST API</span></div><span class="pill muted dot">Coming soon</span></div>
+      <div class="set-row"><div class="sr-text"><b>Firebase</b><span>Firestore document store</span></div><span class="pill muted dot">Coming soon</span></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Custom REST API</b><span>Bring your own endpoint</span></div><span class="pill muted dot">Coming soon</span></div>
+      <div class="mt"><button class="btn" disabled>${svg('link')} Configure Cloud Sync (future)</button></div>
+    </div>`;
+}
+function advancedPanel(){
+  return `<div class="card pad mb">
+      <h3 class="section-title">${svg('bolt')} Advanced</h3>
+      <div class="set-row"><div class="sr-text"><b>Command Palette</b><span>Open with ⌘K / Ctrl+K</span></div><button class="btn" onclick="openCmdk()">${svg('search')} Open</button></div>
+      <div class="set-row"><div class="sr-text"><b>Keyboard Shortcuts</b><span>View all shortcuts</span></div><button class="btn" onclick="showShortcuts()">${svg('info')} View</button></div>
+      <div class="set-row"><div class="sr-text"><b>Seed Demo Data</b><span>Populate workspace with sample records</span></div><button class="btn" onclick="seedDemo(true)">${svg('rocket')} Load Demo</button></div>
+      <div class="set-row" style="border:none"><div class="sr-text"><b>Activity Log Size</b><span>${DB.count('activity')} entries recorded</span></div><button class="btn" onclick="DB.clearStore('activity').then(()=>{toast('Activity cleared','ok');render()})">${svg('trash')} Clear Log</button></div>
+    </div>
+    <div class="card pad">
+      <h3 class="section-title">${svg('shield')} Security & Privacy</h3>
+      <p class="small muted">All data stays in <b>your browser</b>. Nothing is sent to any server. API keys are masked in the UI and revealed only on demand. Inputs are sanitized to prevent script injection. The architecture is permission- and audit-ready for future multi-user / auth support.</p>
+    </div>`;
+}
+function backupHistoryHtml(){
+  const h=LS.get('backupHistory',[]);
+  if(!h.length) return '<p class="muted small">No backups yet. Exporting a workspace records an entry here.</p>';
+  return h.slice(0,8).map(b=>`<div class="feed-item"><div class="feed-dot">${svg('download')}</div><div class="feed-body"><div class="ft"><b>${esc(b.type)}</b> — ${b.records} records</div><div class="fm">${fmtRel(b.at)}</div></div></div>`).join('');
+}
+function recordBackup(type,records){ const h=LS.get('backupHistory',[]); h.unshift({type,records,at:now()}); LS.set('backupHistory',h.slice(0,30)); LS.set('lastBackup',now()); }
+
+/* settings tab needs async storage estimate — patch render for storage tab */
+const _origSettingsPanel = settingsPanel;
+settingsPanel = function(tab){
+  if(tab==='storage'){
+    DB.estimate().then(est=>{ const p=$('#set-panel'); if(p && State.route==='settings' && _setTab==='storage'){ p.innerHTML=storagePanelSync(est); animateMeters(); } });
+    return '<div class="card pad"><div class="skel" style="height:200px"></div></div>';
+  }
+  return _origSettingsPanel(tab);
+};
+
+function currentTheme(){ return LS.get('theme','system'); }
+function setTheme(t){ LS.set('theme',t); document.documentElement.dataset.theme=t; updateThemeIcon(); if(State.route==='settings')render(); }
+function updateThemeIcon(){ const t=currentTheme(); $('#theme-icon').innerHTML = t==='light'?ICONS.sun:t==='dark'?ICONS.moon:ICONS.monitor; }
+function applyMotion(){ document.documentElement.style.setProperty('scroll-behavior', LS.get('reduceMotion',false)?'auto':'smooth'); }
+
+/* ============================================================
+   BACKUP / EXPORT / IMPORT
+   ============================================================ */
+function collectAll(){ const data={}; STORES.forEach(s=>{ data[s]=DB.all(s); }); return data; }
+function collectSettings(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith('hermes_set_'))o[k]=localStorage.getItem(k); } return o; }
+function exportAll(){
+  const payload={ app:'Hermes AI Operations Hub', version:1, exportedAt:now(), settings:collectSettings(), data:collectAll() };
+  downloadFile(`hermes_workspace_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(payload,null,2));
+  recordBackup('Full Workspace', DB.totalRecords()); toast('Workspace exported','ok'); if(State.route==='settings')render();
+}
+function exportSettings(){ downloadFile('hermes_settings.json', JSON.stringify(collectSettings(),null,2)); recordBackup('Settings',0); toast('Settings exported','ok'); }
+function exportCSV(){
+  let bundle='';
+  Object.keys(SCHEMA).forEach(t=>{ const s=SCHEMA[t]; const rows=DB.all(s.store); if(!rows.length)return;
+    const cols=['id',...s.fields.map(f=>f.k),'createdAt','updatedAt'];
+    bundle+=`\n### ${s.label} ###\n`+cols.join(',')+'\n';
+    rows.forEach(r=>{ bundle+=cols.map(c=>{ let v=r[c]; if(Array.isArray(v))v=v.join('|'); if(typeof v==='string')v=stripHtml(v); v=String(v??'').replace(/"/g,'""').replace(/\n/g,' '); return `"${v}"`; }).join(',')+'\n'; });
+  });
+  downloadFile(`hermes_export_${new Date().toISOString().slice(0,10)}.csv`, bundle||'No data', 'text/csv');
+  recordBackup('CSV', DB.totalRecords()); toast('CSV exported','ok');
+}
+function importWorkspace(){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange=async()=>{ const f=inp.files[0]; if(!f)return; const text=await f.text();
+    try{
+      const payload=JSON.parse(text);
+      const data = payload.data || payload; // accept raw or wrapped
+      const mode = await importModeDialog();
+      if(mode===null)return;
+      if(mode==='replace'){ await DB.clearAll(); }
+      let n=0;
+      for(const store of STORES){ const arr=data[store]; if(Array.isArray(arr)){ for(const rec of arr){ if(rec&&rec.id){ await DB.save(store,rec); n++; } } } }
+      if(payload.settings){ Object.entries(payload.settings).forEach(([k,v])=>localStorage.setItem(k,v)); }
+      toast(`Imported ${n} records`,'ok'); applyStoredTheme(); rerender();
+    }catch(e){ toast('Invalid backup file','err'); }
+  };
+  inp.click();
+}
+function importModeDialog(){
+  return new Promise(res=>{
+    openModal('Import Workspace', `<p class="mb">How should imported data be applied?</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" style="justify-content:flex-start" onclick="window._imp('merge')">${svg('plus')} <b>Merge</b> — add/update records, keep existing</button>
+        <button class="btn danger" style="justify-content:flex-start" onclick="window._imp('replace')">${svg('refresh')} <b>Replace</b> — wipe all then import</button>
+      </div>`, [{label:'Cancel',cls:'ghost',fn:()=>{window._imp(null);}}], 'center');
+    window._imp=(m)=>{ closeModal(); res(m); delete window._imp; };
+  });
+}
+function validateData(){
+  let issues=[]; let total=0;
+  Object.keys(SCHEMA).forEach(t=>{ const s=SCHEMA[t]; DB.all(s.store).forEach(r=>{ total++;
+    if(!r.id)issues.push(`${s.label}: record missing id`);
+    const tf=s.fields.find(f=>f.k===s.title); if(tf&&!r[s.title])issues.push(`${s.label}: "${r.id}" missing ${tf.label}`);
+  }); });
+  openModal('Data Validation', `
+    <div class="kv-grid mb"><div class="kv"><div class="kk">Records Checked</div><div class="kvv">${total}</div></div><div class="kv"><div class="kk">Issues</div><div class="kvv" style="color:${issues.length?'var(--warn)':'var(--ok)'}">${issues.length}</div></div></div>
+    ${issues.length?`<div style="max-height:240px;overflow:auto">${issues.slice(0,50).map(i=>`<div class="feed-item"><div class="feed-dot" style="color:var(--warn)">${svg('warn')}</div><div class="feed-body"><div class="ft small">${esc(i)}</div></div></div>`).join('')}</div>`:`<div class="empty"><div class="ic" style="color:var(--ok)">${svg('check')}</div><h3 style="color:var(--ok)">All healthy</h3><p>No integrity issues found.</p></div>`}
+  `, [{label:'Close',cls:'primary',fn:closeModal}], 'center');
+}
+async function resetApp(){
+  if(!await confirmDialog('Reset entire application?','ALL data will be permanently deleted. A full backup will download first. This cannot be undone.','Reset'))return;
+  exportAll();
+  await DB.clearAll();
+  Object.keys(localStorage).filter(k=>k.startsWith('hermes_set_')||k.startsWith('hermes_')).forEach(k=>localStorage.removeItem(k));
+  toast('Application reset','info'); setTimeout(()=>location.reload(),900);
+}
+
+/* ============================================================
+   MODALS / DRAWER / CONTEXT MENU / CONFIRM
+   ============================================================ */
+const mr=()=>$('#modal-root');
+function openDrawer(title, bodyHtml, actions){ _openModal(title, bodyHtml, actions, 'drawer'); }
+function openModal(title, bodyHtml, actions, kind='center'){ _openModal(title, bodyHtml, actions, kind); }
+function _openModal(title, bodyHtml, actions, kind){
+  const cls = kind==='drawer'?'drawer':'modal-center';
+  const headCls = kind==='drawer'?'drawer-head':'modal-head';
+  const bodyCls = kind==='drawer'?'drawer-body':'modal-body';
+  const footCls = kind==='drawer'?'drawer-foot':'modal-foot';
+  mr().innerHTML=`<div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="${cls}" role="dialog" aria-modal="true">
+      <div class="${headCls}"><h3>${esc(title)}</h3><button class="icon-btn" onclick="closeModal()">${svg('x')}</button></div>
+      <div class="${bodyCls}">${bodyHtml}</div>
+      ${actions?`<div class="${footCls}">${actions.map((a,i)=>`<button class="btn ${a.cls||''}" data-act="${i}">${a.icon?svg(a.icon):''}${esc(a.label)}</button>`).join('')}</div>`:''}
+    </div>`;
+  if(actions){ $$('.'+footCls+' .btn',mr()).forEach((b,i)=>b.onclick=actions[i].fn); }
+  mr().classList.add('show'); document.body.classList.add('no-scroll');
+}
+function closeModal(){ mr().classList.remove('show'); mr().innerHTML=''; document.body.classList.remove('no-scroll'); }
+function confirmDialog(title, msg, okLabel='Delete'){
+  if(!LS.get('confirmDelete',true)) return Promise.resolve(true);
+  return new Promise(res=>{
+    openModal(title, `<p class="muted">${esc(msg)}</p>`, [
+      {label:'Cancel', cls:'ghost', fn:()=>{closeModal();res(false);}},
+      {label:okLabel, cls:'danger', fn:()=>{closeModal();res(true);}},
+    ], 'center');
+  });
+}
+function contextMenu(items){
+  openModal('Actions', `<div style="display:flex;flex-direction:column;gap:6px">${items.map((it,i)=>`<button class="btn ${it.danger?'danger':''}" style="justify-content:flex-start" data-i="${i}">${svg(it.icon||'bolt')} ${esc(it.label)}</button>`).join('')}</div>`, null, 'center');
+  $$('.modal-body .btn',mr()).forEach((b,i)=>b.onclick=()=>{closeModal();items[i].fn();});
+}
+function showShortcuts(){
+  const sc=[['⌘K / Ctrl+K','Command palette'],['N','New record (in a list)'],['/', 'Focus search'],['G then D','Go to Dashboard'],['Esc','Close dialogs'],['?','This help']];
+  openModal('Keyboard Shortcuts', `<div class="detail-grid">${sc.map(([k,v])=>`<div class="dv-field flex jsb ac" style="padding:9px 0"><span>${esc(v)}</span><kbd style="font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:7px;background:var(--hover);border:1px solid var(--border)">${esc(k)}</kbd></div>`).join('')}</div>`, [{label:'Close',cls:'primary',fn:closeModal}], 'center');
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(msg, kind='info', undoFn){
+  const el=document.createElement('div'); el.className='toast '+kind;
+  const ic={ok:'check',err:'x',warn:'warn',info:'info'}[kind]||'info';
+  el.innerHTML=`<span class="t-ic">${svg(ic)}</span><span>${esc(msg)}</span>`;
+  if(undoFn){ const u=document.createElement('span'); u.className='t-undo'; u.textContent='Undo'; u.onclick=()=>{ undoFn(); el.remove(); }; el.appendChild(u); }
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),300); }, undoFn?5000:2600);
+}
+
+/* ============================================================
+   COMMAND PALETTE / GLOBAL SEARCH
+   ============================================================ */
+let _cmdIndex=0, _cmdItems=[];
+function openCmdk(){ $('#cmdk').classList.add('show'); const i=$('#cmdk-input'); i.value=''; cmdkSearch(''); setTimeout(()=>i.focus(),50); }
+function closeCmdk(){ $('#cmdk').classList.remove('show'); }
+function cmdkSearch(q){
+  q=q.toLowerCase().trim(); const groups=[];
+  // navigation commands
+  const navCmds=[];
+  NAV.forEach(n=>{ if(n.type==='item')navCmds.push({label:n.label,icon:n.icon,sub:'Page',fn:()=>navigate(n.id)}); else n.items.forEach(it=>navCmds.push({label:it.label,icon:it.icon,sub:'Page',fn:()=>navigate(it.id)})); });
+  const actCmds=Object.keys(SCHEMA).map(t=>({label:`New ${SCHEMA[t].singular}`,icon:'plus',sub:'Create',fn:()=>{closeCmdk();openForm(t);}}));
+  actCmds.push({label:'Export Workspace',icon:'export',sub:'Action',fn:()=>{closeCmdk();exportAll();}});
+  actCmds.push({label:'Toggle Theme',icon:'sun',sub:'Action',fn:()=>{closeCmdk();cycleTheme();}});
+  actCmds.push({label:'Keyboard Shortcuts',icon:'info',sub:'Action',fn:()=>{closeCmdk();showShortcuts();}});
+  // record search
+  const recCmds=[];
+  if(q){ Object.keys(SCHEMA).forEach(t=>{ const s=SCHEMA[t]; DB.all(s.store).forEach(r=>{ const title=String(r[s.title]||''); if(title.toLowerCase().includes(q)||JSON.stringify(r).toLowerCase().includes(q)){ recCmds.push({label:title||'Untitled',icon:s.icon,sub:s.singular,fn:()=>{closeCmdk();openDetail(t,r.id);}}); } }); }); }
+
+  const filt=(arr)=>q?arr.filter(c=>c.label.toLowerCase().includes(q)):arr;
+  if(q&&recCmds.length)groups.push({label:'Records',items:recCmds.slice(0,8)});
+  const nav2=filt(navCmds); if(nav2.length)groups.push({label:'Navigate',items:nav2.slice(0,6)});
+  const act2=filt(actCmds); if(act2.length)groups.push({label:'Actions',items:act2.slice(0,6)});
+
+  _cmdItems=[]; let html='';
+  groups.forEach(g=>{ html+=`<div class="cmd-group-label">${esc(g.label)}</div>`; g.items.forEach(it=>{ const idx=_cmdItems.length; _cmdItems.push(it); html+=`<div class="cmd-item ${idx===_cmdIndex?'active':''}" data-i="${idx}"><span class="ci-ic">${svg(it.icon)}</span><span>${esc(it.label)}</span><span class="ci-sub">${esc(it.sub||'')}</span></div>`; }); });
+  if(!_cmdItems.length)html=`<div class="empty" style="padding:30px"><p>No results for "${esc(q)}"</p></div>`;
+  $('#cmdk-results').innerHTML=html;
+  $$('#cmdk-results .cmd-item').forEach(el=>{ el.onclick=()=>_cmdItems[+el.dataset.i].fn(); el.onmousemove=()=>{ _cmdIndex=+el.dataset.i; highlightCmd(); }; });
+}
+function highlightCmd(){ $$('#cmdk-results .cmd-item').forEach(el=>el.classList.toggle('active',+el.dataset.i===_cmdIndex)); }
+function cycleTheme(){ const order=['light','dark','system']; const t=currentTheme(); setTheme(order[(order.indexOf(t)+1)%3]); toast('Theme: '+currentTheme(),'info'); }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar(){
+  const collapsed=LS.get('navCollapsed',{});
+  $('#sb-nav').innerHTML=NAV.map(n=>{
+    if(n.type==='item') return `<div class="nav-item" data-route="${n.id}" onclick="navigate('${n.id}')"><span class="ni-icon">${svg(n.icon)}</span>${esc(n.label)}</div>`;
+    const isC=collapsed[n.label];
+    return `<div class="nav-group ${isC?'collapsed':''}" data-group="${esc(n.label)}">
+      <div class="nav-group-title" onclick="toggleNavGroup('${esc(n.label)}')">${esc(n.label)}<span class="chev">${svg('chevron')}</span></div>
+      <div class="nav-group-items">${n.items.map(it=>`<div class="nav-item" data-route="${it.id}" onclick="navigate('${it.id}')"><span class="ni-icon">${svg(it.icon)}</span>${esc(it.label)}<span class="badge" data-badge="${it.id}"></span></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  renderSidebarCounts();
+}
+function renderSidebarCounts(){
+  $$('#sb-nav [data-badge]').forEach(b=>{ const t=b.dataset.badge; if(SCHEMA[t]){ const n=DB.count(t); b.textContent=n||''; b.style.display=n?'':'none'; } else b.style.display='none'; });
+  $('#sb-foot').innerHTML=`<div class="stat"><b data-count="${DB.totalRecords()}">0</b><span>Records</span></div><div class="stat"><b>${DB.mode==='indexeddb'?'IDB':'LS'}</b><span>Storage</span></div><div class="stat"><b>${DB.count('skills')}</b><span>Skills</span></div>`;
+  $$('#sb-foot [data-count]').forEach(animateCount);
+}
+function toggleNavGroup(label){ const c=LS.get('navCollapsed',{}); c[label]=!c[label]; LS.set('navCollapsed',c); $(`.nav-group[data-group="${label}"]`)?.classList.toggle('collapsed'); }
+function openSidebar(){ $('#sidebar').classList.add('open'); $('#overlay').classList.add('show'); }
+function closeSidebar(){ if(!$('#sidebar').classList.contains('pinned')){ $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); } }
+function togglePin(){
+  const pinned=!LS.get('pinned',false); LS.set('pinned',pinned);
+  applyPin();
+}
+function applyPin(){
+  const pinned=LS.get('pinned',false) && window.innerWidth>=1100;
+  $('#sidebar').classList.toggle('pinned',pinned);
+  $('#main').classList.toggle('pinned',pinned);
+  if(pinned){ $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); }
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyStoredTheme(){ document.documentElement.dataset.theme=currentTheme(); updateThemeIcon(); }
+
+/* ============================================================
+   GLOBAL EVENTS / KEYBOARD / GESTURES
+   ============================================================ */
+let _gPrefix=false;
+function bindGlobal(){
+  $('#menu-btn').onclick=()=>{ $('#sidebar').classList.contains('open')?closeSidebar():openSidebar(); };
+  $('#overlay').onclick=closeSidebar;
+  $('#search-trigger').onclick=openCmdk;
+  $('#theme-btn').onclick=cycleTheme;
+  $('#pin-btn').onclick=togglePin;
+  $('#cmdk .bd').onclick=closeCmdk;
+  const ci=$('#cmdk-input');
+  ci.oninput=()=>{ _cmdIndex=0; cmdkSearch(ci.value); };
+  ci.onkeydown=(e)=>{
+    if(e.key==='ArrowDown'){ e.preventDefault(); _cmdIndex=Math.min(_cmdItems.length-1,_cmdIndex+1); highlightCmd(); scrollCmd(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); _cmdIndex=Math.max(0,_cmdIndex-1); highlightCmd(); scrollCmd(); }
+    else if(e.key==='Enter'){ e.preventDefault(); _cmdItems[_cmdIndex]?.fn(); }
+  };
+
+  document.addEventListener('keydown',(e)=>{
+    const k=e.key.toLowerCase();
+    const typing=/^(input|textarea|select)$/i.test(e.target.tagName)||e.target.isContentEditable;
+    if((e.metaKey||e.ctrlKey)&&k==='k'){ e.preventDefault(); $('#cmdk').classList.contains('show')?closeCmdk():openCmdk(); return; }
+    if(k==='escape'){ if($('#cmdk').classList.contains('show'))closeCmdk(); else if(mr().classList.contains('show'))closeModal(); else closeSidebar(); return; }
+    if(typing)return;
+    if(k==='/'){ e.preventDefault(); const s=$('#list-search'); if(s)s.focus(); else openCmdk(); return; }
+    if(k==='?'){ showShortcuts(); return; }
+    if(k==='n' && SCHEMA[State.route] && !State.params.id){ e.preventDefault(); openForm(State.route); return; }
+    if(_gPrefix){ _gPrefix=false; if(k==='d')navigate('dashboard'); if(k==='s')navigate('skills'); if(k==='a')navigate('agents'); return; }
+    if(k==='g'){ _gPrefix=true; setTimeout(()=>_gPrefix=false,800); }
+  });
+
+  // swipe to close sidebar / open from edge
+  let tsx=0,tsy=0;
+  document.addEventListener('touchstart',(e)=>{ tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; },{passive:true});
+  document.addEventListener('touchend',(e)=>{ const dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy;
+    if(Math.abs(dx)>60 && Math.abs(dy)<50){
+      if(dx<-60 && $('#sidebar').classList.contains('open'))closeSidebar();
+      else if(dx>60 && tsx<30 && !$('#sidebar').classList.contains('open'))openSidebar();
+    }
+  },{passive:true});
+
+  window.addEventListener('online',()=>{ $('#offline-banner').classList.remove('show'); toast('Back online','ok'); });
+  window.addEventListener('offline',()=>{ $('#offline-banner').classList.add('show'); });
+  window.addEventListener('resize', debounce(applyPin,200));
+}
+function scrollCmd(){ $$('#cmdk-results .cmd-item')[_cmdIndex]?.scrollIntoView({block:'nearest'}); }
+
+/* ============================================================
+   PWA — manifest + service worker (inline via blob)
+   ============================================================ */
+function setupPWA(){
+  // manifest
+  const manifest={
+    name:'Hermes AI Operations Hub', short_name:'Hermes', start_url:'.', display:'standalone',
+    background_color:'#07080c', theme_color:'#0b0d12', orientation:'any',
+    description:'Enterprise AI operations management — local-first, offline-capable.',
+    icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Ctext x='256' y='350' font-size='300' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E", sizes:'512x512', type:'image/svg+xml', purpose:'any maskable'}],
+  };
+  const mb=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  const link=document.createElement('link'); link.rel='manifest'; link.href=URL.createObjectURL(mb); document.head.appendChild(link);
+
+  // service worker (cache-first shell) — only over http(s), not file://
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    const swCode=`
+      const C='hermes-v1';
+      self.addEventListener('install',e=>{self.skipWaiting();});
+      self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});
+      self.addEventListener('fetch',e=>{
+        if(e.request.method!=='GET')return;
+        e.respondWith(
+          caches.open(C).then(c=>c.match(e.request).then(r=>{
+            const fetchP=fetch(e.request).then(resp=>{ if(resp&&resp.status===200)c.put(e.request,resp.clone()); return resp; }).catch(()=>r);
+            return r||fetchP;
+          }))
+        );
+      });`;
+    const swUrl=URL.createObjectURL(new Blob([swCode],{type:'text/javascript'}));
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  }
+}
+
+/* ============================================================
+   SEED DEMO DATA
+   ============================================================ */
+async function seedDemo(force){
+  if(!force && DB.totalRecords()>0) return;
+  if(force && DB.totalRecords()>0){ if(!await confirmDialog('Load demo data?','This adds sample records alongside your existing data.','Load'))return; }
+  const mk=(store,o)=>{ const r={id:uid(),createdAt:now()-Math.random()*6e8,updatedAt:now()-Math.random()*3e8,_versions:[],...o}; return DB.save(store,r).then(()=>r); };
+
+  const pAnthropic=await mk('providers',{name:'Anthropic',category:'LLM',website:'anthropic.com',docsUrl:'docs.anthropic.com',status:'Active',description:'Claude family of frontier models.',tags:['frontier','safety']});
+  const pOpenAI=await mk('providers',{name:'OpenAI',category:'LLM',status:'Active',description:'GPT models & tooling.',tags:['gpt']});
+  const pVoyage=await mk('providers',{name:'Voyage AI',category:'Embedding',status:'Active',description:'Embedding models.',tags:['embeddings']});
+
+  const mOpus=await mk('models',{name:'Claude Opus 4.8',provider:pAnthropic.id,modelId:'claude-opus-4-8',contextWindow:200000,maxTokens:64000,capabilities:['Text','Vision','Reasoning','Function Calling','Code'],inputPrice:15,outputPrice:75,latency:'Medium',quality:10,reasoning:10,useCases:'Complex reasoning, agentic workflows, coding.',version:'4.8',status:'Active',tags:['flagship']});
+  const mSonnet=await mk('models',{name:'Claude Sonnet 4.6',provider:pAnthropic.id,modelId:'claude-sonnet-4-6',contextWindow:200000,maxTokens:64000,capabilities:['Text','Vision','Function Calling','Code'],inputPrice:3,outputPrice:15,latency:'Fast',quality:9,reasoning:9,useCases:'Balanced everyday workhorse.',version:'4.6',status:'Active',tags:['balanced']});
+  await mk('models',{name:'GPT-4o',provider:pOpenAI.id,modelId:'gpt-4o',contextWindow:128000,maxTokens:16000,capabilities:['Text','Vision','Audio','Function Calling'],inputPrice:5,outputPrice:15,latency:'Fast',quality:9,reasoning:8,status:'Active',tags:['multimodal']});
+
+  await mk('apikeys',{name:'Anthropic Production',provider:pAnthropic.id,category:'LLM',apiKey:'sk-ant-api03-'+Math.random().toString(36).slice(2)+'XXXX',environment:'Production',status:'Active',owner:'Platform Team',budget:5000,rateLimit:1000,expires:now()+7776000000,rotationDays:90,tags:['prod','critical'],notes:'Primary production key. Rotate quarterly.'});
+  await mk('apikeys',{name:'OpenAI Staging',provider:pOpenAI.id,category:'LLM',apiKey:'sk-proj-'+Math.random().toString(36).slice(2),environment:'Staging',status:'Active',owner:'Platform Team',budget:500,rateLimit:200,expires:now()+864000000,tags:['staging']});
+  await mk('apikeys',{name:'Voyage Embeddings Dev',provider:pVoyage.id,category:'Embedding',apiKey:'pa-'+Math.random().toString(36).slice(2),environment:'Development',status:'Testing',tags:['embeddings','dev']});
+
+  const tEng=await mk('teams',{name:'AI Platform',department:'Engineering',manager:'A. Kumar',description:'Owns core AI infrastructure and agent platform.',goals:'Ship reliable, observable agent infrastructure.',responsibilities:'Models, orchestration, evals, cost governance.',status:'Active',tags:['core']});
+  const tSupport=await mk('teams',{name:'Customer Success',department:'Operations',manager:'M. Lopez',description:'AI-assisted customer support.',goals:'Resolve 60% of tickets via AI deflection.',status:'Active',tags:['support']});
+
+  const skResearch=await mk('skills',{name:'Deep Research',category:'Research',purpose:'Multi-source research synthesis',description:'<p>Performs structured, multi-step research across sources and synthesizes a cited report.</p>',instructions:'<ol><li>Decompose query</li><li>Gather sources</li><li>Cross-check & cite</li><li>Synthesize</li></ol>',inputs:'Research question, optional sources, depth level',outputs:'Structured report with citations',dependencies:['web-search','summarizer'],complexity:'High',successRate:88,usageCount:142,owner:'AI Platform',version:'2.3.0',status:'Active',tags:['research','flagship'],relatedTeams:[tEng.id]});
+  const skExtract=await mk('skills',{name:'Document Extraction',category:'Data',purpose:'Extract structured data from documents',description:'<p>Parses PDFs/images and returns structured JSON.</p>',instructions:'<p>Use vision model, validate against schema, return JSON.</p>',inputs:'Document, target schema',outputs:'Validated JSON',complexity:'Medium',successRate:94,usageCount:310,owner:'AI Platform',version:'1.5.2',status:'Active',tags:['extraction','data'],relatedTeams:[tEng.id]});
+  const skTriage=await mk('skills',{name:'Ticket Triage',category:'Communication',purpose:'Classify and route support tickets',description:'<p>Classifies tickets by intent, urgency, and routes to the right queue.</p>',instructions:'<p>Classify → score urgency → suggest reply → route.</p>',inputs:'Ticket text, customer context',outputs:'Category, priority, draft reply',complexity:'Low',successRate:91,usageCount:880,owner:'Customer Success',version:'3.0.1',status:'Active',tags:['support'],relatedTeams:[tSupport.id]});
+
+  await mk('skillupdates',{skill:skTriage.id,version:'3.0.1',author:'M. Lopez',summary:'Improved urgency scoring model',reason:'Reduce mis-prioritized P1s',impact:'Minor',before:'Heuristic keyword scoring',after:'Model-based urgency with confidence',testing:'Validated on 500 historical tickets',deployment:'Rolled out to 100%',status:'Deployed'});
+  await mk('skillupdates',{skill:skResearch.id,version:'2.3.0',author:'A. Kumar',summary:'Added citation verification step',reason:'Hallucinated citations reported',impact:'Major',status:'Deployed',testing:'Eval suite passed'});
+
+  await mk('skillusage',{skill:skTriage.id,useCase:'Inbound email triage',workflow:'Email → triage skill → CRM routing',businessPurpose:'Reduce first-response time',bestPractices:'<ul><li>Always include customer tier</li><li>Cap reply length</li></ul>',limitations:'Struggles with multi-language threads',teams:[tSupport.id]});
+
+  const agResearcher=await mk('agents',{name:'Atlas Researcher',role:'Research Analyst',purpose:'Autonomous research agent',description:'<p>Conducts deep research and produces briefs.</p>',systemPrompt:'You are Atlas, a meticulous research analyst. Always cite sources.',model:mOpus.id,temperature:0.3,skills:[skResearch.id,skExtract.id],tools:['web_search','file_read'],goals:'Produce accurate, cited research briefs',version:'1.4.0',status:'Active',tags:['research']});
+  await mk('agents',{name:'Helpdesk Hero',role:'Support Agent',purpose:'Tier-1 support automation',description:'<p>Handles common support questions.</p>',systemPrompt:'You are a friendly, concise support agent.',model:mSonnet.id,temperature:0.5,skills:[skTriage.id],tools:['kb_search'],version:'2.0.0',status:'Active',tags:['support']});
+
+  await mk('teamagents',{name:'Triage Bot',team:tSupport.id,purpose:'Auto-triage incoming tickets',systemPrompt:'Classify and route tickets accurately.',model:mSonnet.id,temperature:0.2,skills:[skTriage.id],tools:['crm_api'],memoryStrategy:'Short-term',owner:'M. Lopez',version:'3.0.1',status:'Active'});
+
+  await mk('templates',{name:'Support Agent Starter',category:'Support',description:'Baseline template for support agents.',systemPrompt:'You are a helpful support agent...',suggestedModel:mSonnet.id,suggestedSkills:[skTriage.id],status:'Active',tags:['starter']});
+
+  await mk('knowledge',{title:'Agent Platform Architecture',folder:'Architecture',type:'Architecture',summary:'High-level design of the orchestration layer.',content:'<h2>Overview</h2><p>The platform uses a <b>StorageService</b> abstraction and event-driven orchestration...</p>',version:'1.2',status:'Active',tags:['architecture','core']});
+  await mk('knowledge',{title:'Prompt Engineering Guide',folder:'Guides',type:'Guide',summary:'Best practices for prompts.',content:'<h2>Principles</h2><ul><li>Be specific</li><li>Use examples</li><li>Constrain output</li></ul>',status:'Active',tags:['prompts']});
+
+  await mk('sops',{title:'API Key Rotation',category:'Security',owner:'Platform Team',summary:'Quarterly rotation procedure.',steps:'<ol><li>Generate new key</li><li>Update secrets manager</li><li>Deploy</li><li>Revoke old key after 24h</li></ol>',version:'1.0',status:'Active',tags:['security','sop']});
+  await mk('notes',{title:'Ideas: Eval harness',content:'<p>Build automated eval harness for skills with golden datasets.</p>',pinned:true,tags:['idea']});
+
+  await mk('prompts',{name:'Cited Research Synthesis',category:'Chain-of-Thought',description:'Produces a cited synthesis from sources.',content:'You are a research analyst. Given the sources below, produce a synthesis with inline citations [n].\n\nSources:\n{{sources}}\n\nQuestion: {{question}}',variables:['sources','question'],expectedOutput:'Markdown report with [n] citations',recommendedModels:[mOpus.id],version:'1.1.0',status:'Active',tags:['research']});
+  await mk('prompts',{name:'JSON Extractor',category:'Extraction',description:'Extract fields into strict JSON.',content:'Extract the following fields as strict JSON matching the schema. Return ONLY JSON.\n\nSchema: {{schema}}\nText: {{text}}',variables:['schema','text'],expectedOutput:'Valid JSON object',recommendedModels:[mSonnet.id],version:'1.0.0',status:'Active',tags:['extraction']});
+
+  await mk('workflows',{name:'Research → Brief Pipeline',description:'End-to-end research workflow.',steps:'<ol><li>Intake question</li><li>Atlas Researcher runs</li><li>Human review</li><li>Publish to KB</li></ol>',agents:[agResearcher.id],skills:[skResearch.id],status:'Active',tags:['pipeline']});
+
+  await logActivity('seeded','meta',null,'Demo data');
+  toast('Demo data loaded','ok'); rerender();
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+async function boot(){
+  applyStoredTheme(); applyMotion();
+  try{ const mode=await DB.init(); }
+  catch(e){ console.error(e); }
+  renderSidebar(); bindGlobal(); setupPWA(); applyPin();
+  if(!navigator.onLine) $('#offline-banner').classList.add('show');
+  // first-run seed
+  if(DB.totalRecords()===0 && !LS.get('seeded',false)){ await seedDemo(); LS.set('seeded',true); }
+  // route from hash
+  const parts=(location.hash||'').replace(/^#\//,'').split('/');
+  if(parts[0] && (SCHEMA[parts[0]]||['dashboard','analytics','settings','skillgraph'].includes(parts[0]))){ State.route=parts[0]; if(parts[1])State.params={id:parts[1]}; }
+  State.ready=true; render();
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
